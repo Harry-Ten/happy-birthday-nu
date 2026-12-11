@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 21st Birthday, Nu! 🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-cream: #fdf6f5;
+      --pink-light: #fae1e5;
+      --pink-pastel: #f4b8c4;
+      --pink-vintage: #d87a8d;
+      --pink-deep: #a8485b;
+      --brown-ink: #5c3a40;
+      --paper-color: #fffaf7;
+      --gold-accent: #d4a373;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--pink-pastel) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--brown-ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* --- MÀN HÌNH KHÓA MẬT MÃ --- */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #fbe4e8 0%, #f7d1d8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.05);
+    }
+
+    .lock-card {
+      background: var(--paper-color);
+      border: 2px dashed var(--pink-vintage);
+      border-radius: 24px;
+      padding: 32px 24px;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: 0 12px 30px rgba(168, 72, 91, 0.15);
+    }
+
+    .lock-badge {
+      display: inline-block;
+      background: var(--pink-light);
+      color: var(--pink-deep);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .lock-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      color: var(--pink-deep);
+      margin-bottom: 8px;
+    }
+
+    .lock-hint {
+      font-size: 14px;
+      color: #8a5a63;
+      margin-bottom: 20px;
+    }
+
+    .passcode-display {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--pink-vintage);
+      transition: all 0.2s;
+    }
+
+    .dot.filled {
+      background-color: var(--pink-vintage);
+      transform: scale(1.15);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 240px;
+      margin: 0 auto;
+    }
+
+    .key-btn {
+      background: #fff;
+      border: 1.5px solid var(--pink-pastel);
+      border-radius: 50%;
+      width: 64px;
+      height: 64px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 4px 10px rgba(216, 122, 141, 0.1);
+    }
+
+    .key-btn:active {
+      transform: scale(0.92);
+      background: var(--pink-light);
+    }
+
+    .error-msg {
+      color: #d9534f;
+      font-size: 13px;
+      margin-top: 12px;
+      height: 18px;
+      font-weight: 600;
+    }
+
+    /* --- NỘI DUNG CHÍNH --- */
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+      animation: fadeInDown 1s ease;
+    }
+
+    .vintage-date {
+      display: inline-block;
+      border-top: 1px solid var(--pink-vintage);
+      border-bottom: 1px solid var(--pink-vintage);
+      padding: 4px 16px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: var(--pink-deep);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 46px;
+      color: var(--pink-deep);
+      line-height: 1.2;
+      text-shadow: 2px 2px 0px var(--pink-light);
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 19px;
+      color: #8a5a63;
+      margin-top: 6px;
+    }
+
+    /* --- KHUNG BÁNH SINH NHẬT --- */
+    .card-vintage {
+      background: var(--paper-color);
+      border: 1.5px solid var(--pink-pastel);
+      border-radius: 20px;
+      padding: 28px 20px;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 24px rgba(168, 72, 91, 0.08);
+      position: relative;
+      text-align: center;
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 110px;
+      height: 26px;
+      background: rgba(244, 184, 196, 0.65);
+      border-left: 2px dashed rgba(255,255,255,0.6);
+      border-right: 2px dashed rgba(255,255,255,0.6);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      margin-bottom: 16px;
+    }
+
+    .cake-container {
+      position: relative;
+      width: 180px;
+      height: 150px;
+      margin: 24px auto 16px;
+    }
+
+    .plate {
+      position: absolute;
+      bottom: 0;
+      left: 10px;
+      width: 160px;
+      height: 12px;
+      background: #e6ccd1;
+      border-radius: 10px;
+    }
+
+    .cake-bottom {
+      position: absolute;
+      bottom: 12px;
+      left: 25px;
+      width: 130px;
+      height: 48px;
+      background: #f2a6b6;
+      border-radius: 10px 10px 4px 4px;
+      border-bottom: 6px solid #e08296;
+    }
+
+    .cake-top {
+      position: absolute;
+      bottom: 60px;
+      left: 40px;
+      width: 100px;
+      height: 40px;
+      background: #fae1e5;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .icing {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 14px;
+      background: #fff;
+      border-radius: 10px 10px 12px 12px;
+    }
+
+    .candle {
+      position: absolute;
+      bottom: 100px;
+      left: 84px;
+      width: 12px;
+      height: 34px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 4px, var(--pink-vintage) 4px, var(--pink-vintage) 8px);
+      border-radius: 4px;
+    }
+
+    .flame {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 20px;
+      background: radial-gradient(circle at 50% 80%, #fff7ad 0%, #ffb703 60%, #fb8500 100%);
+      border-radius: 50% 50% 35% 35%;
+      box-shadow: 0 0 14px #ffb703, 0 0 28px #fb8500;
+      animation: flicker 0.6s infinite alternate;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0);
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+    }
+
+    .btn-vintage {
+      background: var(--pink-vintage);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 30px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(216, 122, 141, 0.35);
+      transition: all 0.25s;
+    }
+
+    .btn-vintage:hover {
+      background: var(--pink-deep);
+      transform: translateY(-2px);
+    }
+
+    /* --- POLAROID GALLERY (LẬT ẢNH) --- */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .polaroid-card {
+      perspective: 1000px;
+      height: 215px;
+      cursor: pointer;
+    }
+
+    .polaroid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s;
+      transform-style: preserve-3d;
+    }
+
+    .polaroid-card.flipped .polaroid-inner {
+      transform: rotateY(180deg);
+    }
+
+    .polaroid-front, .polaroid-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      background: #fff;
+      padding: 10px 10px 28px;
+      border-radius: 6px;
+      box-shadow: 0 6px 16px rgba(92, 58, 64, 0.12);
+      border: 1px solid #f0dfe2;
+    }
+
+    .polaroid-front img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 3px;
+      filter: sepia(15%) contrast(98%);
+    }
+
+    .polaroid-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 17px;
+      color: var(--pink-deep);
+      margin-top: 6px;
+    }
+
+    .polaroid-back {
+      transform: rotateY(180deg);
+      background: #fff7f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--brown-ink);
+      font-style: italic;
+    }
+
+    /* --- PHONG BÌ THƯ TAY --- */
+    .letter-box {
+      background: #fff;
+      border: 1px solid var(--pink-pastel);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: left;
+      line-height: 1.8;
+      font-size: 15px;
+      position: relative;
+      background-image: repeating-linear-gradient(transparent, transparent 27px, #fae6ea 28px);
+    }
+
+    .letter-content {
+      display: none;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .letter-content.open {
+      display: block;
+    }
+
+    .wax-seal {
+      width: 64px;
+      height: 64px;
+      background: radial-gradient(circle at 30% 30%, #d87a8d, #9e3b50);
+      border-radius: 50%;
+      margin: 10px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fae1e5;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(158, 59, 80, 0.35);
+      border: 3px double rgba(255,255,255,0.4);
+      transition: transform 0.3s;
+    }
+
+    .wax-seal:hover {
+      transform: scale(1.08) rotate(6deg);
+    }
+
+    /* --- RÚT VOUCHER QUÀ TẶNG --- */
+    .voucher-result {
+      margin-top: 18px;
+      padding: 16px;
+      background: var(--pink-light);
+      border: 2px dashed var(--pink-vintage);
+      border-radius: 14px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      font-size: 15.5px;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MÀN HÌNH KHÓA -->
+  <div id="lock-screen">
+    <div class="lock-card">
+      <div class="lock-badge">SECRET ARCHIVE • FOR NU</div>
+      <h2 class="lock-title">Nhập mật mã mở quà</h2>
+      <p class="lock-hint">Gợi ý: Ngày & tháng sinh nhật của công chúa (4 số) 🎀</p>
+
+      <div class="passcode-display" id="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <div class="keypad">
+        <button class="key-btn" onclick="pressKey('1')">1</button>
+        <button class="key-btn" onclick="pressKey('2')">2</button>
+        <button class="key-btn" onclick="pressKey('3')">3</button>
+        <button class="key-btn" onclick="pressKey('4')">4</button>
+        <button class="key-btn" onclick="pressKey('5')">5</button>
+        <button class="key-btn" onclick="pressKey('6')">6</button>
+        <button class="key-btn" onclick="pressKey('7')">7</button>
+        <button class="key-btn" onclick="pressKey('8')">8</button>
+        <button class="key-btn" onclick="pressKey('9')">9</button>
+        <button class="key-btn" style="font-size:14px;" onclick="clearPass()">Xóa</button>
+        <button class="key-btn" onclick="pressKey('0')">0</button>
+        <button class="key-btn" style="font-size:16px;" onclick="checkPass()">♥</button>
+      </div>
+      <div class="error-msg" id="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <div class="container">
+    <header>
+      <div class="vintage-date">13 • 12 • 2005 — 13 • 12 • 2026</div>
+      <h1>Happy 21st Birthday, Nu!</h1>
+      <p class="subtitle">Gửi cô gái đáng yêu nhất từ nơi cách em hàng trăm cây số</p>
+    </header>
+
+    <!-- PHẦN 1: THỔI NẾN -->
+    <div class="card-vintage">
+      <div class="washi-tape"></div>
+      <h2 class="section-title">Điều ước tuổi 21 ✨</h2>
+      <p style="font-size: 14px; color: #7a4e56;">Nhắm mắt lại, nghĩ về một điều em mong muốn nhất rồi bấm thổi nến nhé!</p>
+
+      <div class="cake-container">
+        <div class="candle">
+          <div class="flame" id="flame"></div>
+        </div>
+        <div class="cake-top"><div class="icing"></div></div>
+        <div class="cake-bottom"></div>
+        <div class="plate"></div>
+      </div>
+
+      <button class="btn-vintage" id="blow-btn" onclick="blowCandle()">🎂 Thổi nến & Nhận lời chúc</button>
+      <p id="wish-text" style="margin-top:14px; font-weight:600; color:var(--pink-deep); display:none;">
+        🎉 Phùuu! Chúc tuổi 21 của Nu luôn rực rỡ, bình an và mọi điều ước của em đều thành sự thật!
+      </p>
+    </div>
+
+    <!-- PHẦN 2: ALBUM POLAROID CỦA NU -->
+    <div class="card-vintage">
+      <div class="washi-tape"></div>
+      <h2 class="section-title">Bộ Sưu Tập Xinh Đẹp 📸</h2>
+      <p style="font-size: 13.5px; color: #7a4e56;">Chạm vào từng tấm ảnh của em để lật mặt sau xem anh nhắn gì nhé</p>
+
+      <div class="polaroid-grid">
+        <!-- Tấm 1 -->
+        <div class="polaroid-card" onclick="this.classList.toggle('flipped')">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <!-- Thay anh1.jpg bằng tên ảnh thật của Nu -->
+              <img src="anh1.jpg" alt="Nu 1">
+              <div class="polaroid-caption">Nét xinh dịu dàng</div>
+            </div>
+            <div class="polaroid-back">
+              "Từ ngày quen em qua màn hình nhỏ, mỗi tin nhắn hay bức ảnh em gửi đều làm ngày của anh vui hẳn lên."
+            </div>
+          </div>
+        </div>
+
+        <!-- Tấm 2 -->
+        <div class="polaroid-card" onclick="this.classList.toggle('flipped')">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <!-- Thay anh2.jpg bằng tên ảnh thật của Nu -->
+              <img src="anh2.jpg" alt="Nu 2">
+              <div class="polaroid-caption">Nụ cười tỏa nắng</div>
+            </div>
+            <div class="polaroid-back">
+              "Dù chưa có tấm ảnh chụp chung nào, nhưng anh luôn giữ kỹ những khoảnh khắc xinh xắn này của em."
+            </div>
+          </div>
+        </div>
+
+        <!-- Tấm 3 -->
+        <div class="polaroid-card" onclick="this.classList.toggle('flipped')">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <!-- Thay anh3.jpg bằng tên ảnh thật của Nu -->
+              <img src="anh3.jpg" alt="Nu 3">
+              <div class="polaroid-caption">Hẹn ngày gặp mặt</div>
+            </div>
+            <div class="polaroid-back">
+              "Tấm ảnh tiếp theo trong album này nhất định sẽ là bức hình đầu tiên hai đứa mình chụp cùng nhau!"
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHẦN 3: THƯ TAY NIÊM PHONG -->
+    <div class="card-vintage">
+      <div class="washi-tape"></div>
+      <h2 class="section-title">Lá Thư Gửi Nu 💌</h2>
+      <div id="seal-wrapper">
+        <p style="font-size: 14px; color: #7a4e56; margin-bottom: 10px;">Chạm vào dấu sáp bên dưới để mở thư</p>
+        <div class="wax-seal" onclick="openLetter()">N ♥ H</div>
+      </div>
+
+      <div class="letter-box letter-content" id="letter-content">
+        <p><strong>Gửi Nu thương yêu,</strong></p>
+        <p style="margin-top: 8px;">
+          Chúc mừng cô gái của anh chính thức bước sang tuổi 21! Dù sinh nhật năm nay hai đứa mình vẫn đang trò chuyện qua màn hình và cách nhau một khoảng cách địa lý, anh vẫn muốn làm một góc nhỏ thật xinh để dành riêng cho em.
+        </p>
+        <p style="margin-top: 8px;">
+          Cảm ơn em vì đã xuất hiện, mang đến thật nhiều năng lượng ấm áp và những câu chuyện dễ thương mỗi ngày. Chúc Nu tuổi mới luôn rạng rỡ, mạnh khỏe, mọi dự định đều suôn sẻ và lúc nào cũng giữ nụ cười tươi trên môi.
+        </p>
+        <p style="margin-top: 8px;">
+          Hẹn một ngày gần nhất anh vào gặp em, mình sẽ cùng đi ăn thật ngon, chụp thật nhiều ảnh và bù đắp lại hết những ngày xa nhau nhé!
+        </p>
+        <p style="margin-top: 12px; text-align: right; font-family: 'Dancing Script', cursive; font-size: 22px; color: var(--pink-deep);">
+          Thương em thật nhiều,<br>Harry của em ♥
+        </p>
+      </div>
+    </div>
+
+    <!-- PHẦN 4: RÚT VOUCHER ĐẶC QUYỀN -->
+    <div class="card-vintage">
+      <div class="washi-tape"></div>
+      <h2 class="section-title">Hộp Quà Đặc Quyền 🎁</h2>
+      <p style="font-size: 14px; color: #7a4e56; margin-bottom: 14px;">Bấm nút để rút ngẫu nhiên 1 thẻ đặc quyền sinh nhật (chụp màn hình gửi anh để lưu phiếu nhé!)</p>
+      <button class="btn-vintage" onclick="drawVoucher()">✨ Rút thẻ quà tặng</button>
+      <div class="voucher-result" id="voucher-result">
+        ??? Bấm nút phía trên để mở khóa quà ???
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Xử lý mật khẩu 1312
+    let currentPass = "";
+    const CORRECT_PASS = "1312";
+
+    function updateDots() {
+      const dots = document.querySelectorAll('.dot');
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('filled', idx < currentPass.length);
+      });
+    }
+
+    function pressKey(num) {
+      if (currentPass.length < 4) {
+        currentPass += num;
+        updateDots();
+        document.getElementById('error-msg').innerText = "";
+        if (currentPass.length === 4) {
+          setTimeout(checkPass, 200);
+        }
+      }
+    }
+
+    function clearPass() {
+      currentPass = "";
+      updateDots();
+      document.getElementById('error-msg').innerText = "";
+    }
+
+    function checkPass() {
+      if (currentPass === CORRECT_PASS) {
+        document.getElementById('lock-screen').classList.add('unlocked');
+        fireConfetti();
+      } else {
+        document.getElementById('error-msg').innerText = "Sai mật mã rồi công chúa ơi, thử lại nhé! (Gợi ý: 1312)";
+        currentPass = "";
+        updateDots();
+      }
+    }
+
+    // 2. Pháo hoa giấy tone hồng vintage
+    function fireConfetti() {
+      confetti({
+        particleCount: 90,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: ['#f4b8c4', '#d87a8d', '#a8485b', '#fff0f3', '#d4a373']
+      });
+    }
+
+    // 3. Thổi nến
+    function blowCandle() {
+      document.getElementById('flame').classList.add('out');
+      document.getElementById('wish-text').style.display = 'block';
+      document.getElementById('blow-btn').innerText = '✨ Điều ước đã được gửi đi!';
+      fireConfetti();
+    }
+
+    // 4. Mở phong bì thư
+    function openLetter() {
+      document.getElementById('seal-wrapper').style.display = 'none';
+      document.getElementById('letter-content').classList.add('open');
+      fireConfetti();
+    }
+
+    // 5. Rút Voucher ngẫu nhiên (phiên bản yêu xa / hẹn ngày gặp)
+    const vouchers = [
+      "🧋 Voucher 1 ly trà sữa full topping ship tận cửa (anh đặt giao tận nơi cho em)",
+      "📸 Thẻ Hẹn Gặp: 1 buổi đi chụp ảnh dạo cháy máy ngay ngày đầu tiên anh vào thăm em",
+      "🍽️ Voucher 1 bữa tối tự chọn món em thích nhất (có hiệu lực ngay khi hai đứa gặp nhau)",
+      "💄 Voucher 1 món mỹ phẩm / phụ kiện xinh xắn gửi thẳng tới nhà công chúa",
+      "🌟 Thẻ Quyền Năng: 1 điều ước bất kỳ anh không được từ chối!"
+    ];
+
+    function drawVoucher() {
+      const resultBox = document.getElementById('voucher-result');
+      let count = 0;
+      const interval = setInterval(() => {
+        resultBox.innerText = vouchers[Math.floor(Math.random() * vouchers.length)];
+        count++;
+        if (count > 12) {
+          clearInterval(interval);
+          fireConfetti();
+        }
+      }, 80);
+    }
+  </script>
+</body>
+</html>
