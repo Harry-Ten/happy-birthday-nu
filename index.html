@@ -148,9 +148,87 @@
       font-weight: 600;
     }
 
+    /* --- MINI-GAME: EM CÓ THƯƠNG ANH KHÔNG --- */
+    #love-game-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #fbe4e8 0%, #f7d1d8 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 998;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 0.6s ease;
+    }
+
+    #love-game-screen.show {
+      display: flex;
+    }
+
+    #love-game-screen.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .game-card {
+      background: var(--paper-color);
+      border: 2px dashed var(--pink-vintage);
+      border-radius: 24px;
+      padding: 32px 24px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 12px 30px rgba(168, 72, 91, 0.15);
+      position: relative;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .game-question {
+      font-family: 'Dancing Script', cursive;
+      font-size: 36px;
+      color: var(--pink-deep);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .game-sub {
+      font-size: 14px;
+      color: #8a5a63;
+      margin-bottom: 24px;
+    }
+
+    .game-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+      position: relative;
+      min-height: 60px;
+    }
+
+    #btn-no {
+      background: #fff;
+      color: var(--pink-deep);
+      border: 1.5px solid var(--pink-pastel);
+      padding: 11px 22px;
+      border-radius: 30px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
     /* --- NỘI DUNG CHÍNH --- */
     .container {
-      max-width: 540px;
+      max-width: 680px;
       margin: 0 auto;
       padding: 36px 20px 80px;
     }
@@ -189,7 +267,6 @@
       margin-top: 6px;
     }
 
-    /* --- KHUNG BÁNH SINH NHẬT --- */
     .card-vintage {
       background: var(--paper-color);
       border: 1.5px solid var(--pink-pastel);
@@ -221,6 +298,7 @@
       margin-bottom: 16px;
     }
 
+    /* --- BÁNH SINH NHẬT --- */
     .cake-container {
       position: relative;
       width: 180px;
@@ -321,17 +399,26 @@
       transform: translateY(-2px);
     }
 
-    /* --- POLAROID GALLERY (LẬT ẢNH) --- */
+    /* --- POLAROID GALLERY --- */
     .polaroid-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
       margin-top: 16px;
     }
 
+    @media (max-width: 540px) {
+      .polaroid-grid {
+        grid-template-columns: 1fr;
+        max-width: 260px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
     .polaroid-card {
       perspective: 1000px;
-      height: 215px;
+      height: 235px;
       cursor: pointer;
     }
 
@@ -361,17 +448,17 @@
 
     .polaroid-front img {
       width: 100%;
-      height: 140px;
+      height: 160px;
       object-fit: cover;
       border-radius: 3px;
-      filter: sepia(15%) contrast(98%);
+      filter: sepia(12%) contrast(98%);
     }
 
     .polaroid-caption {
       font-family: 'Dancing Script', cursive;
-      font-size: 17px;
+      font-size: 18px;
       color: var(--pink-deep);
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .polaroid-back {
@@ -380,9 +467,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      font-size: 13px;
-      line-height: 1.5;
+      padding: 16px;
+      font-size: 13.5px;
+      line-height: 1.55;
       color: var(--brown-ink);
       font-style: italic;
     }
@@ -432,20 +519,52 @@
       transform: scale(1.08) rotate(6deg);
     }
 
-    /* --- RÚT VOUCHER QUÀ TẶNG --- */
-    .voucher-result {
+    /* --- HỘP QUÀ BÍ MẬT (SỐ 5 + SỐ 7) --- */
+    .gift-box-icon {
+      font-size: 56px;
+      margin: 10px auto 14px;
+      display: inline-block;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      animation: gentleBounce 2s infinite;
+    }
+
+    .gift-box-icon:hover {
+      transform: scale(1.12) rotate(5deg);
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .surprise-box {
       margin-top: 18px;
-      padding: 16px;
+      padding: 18px 16px;
       background: var(--pink-light);
       border: 2px dashed var(--pink-vintage);
       border-radius: 14px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--pink-deep);
-      font-size: 15.5px;
-      min-height: 62px;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 76px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+    }
+
+    .signal-tag {
+      display: inline-block;
+      background: #fff;
+      color: var(--pink-vintage);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
     }
 
     @keyframes fadeIn {
@@ -492,6 +611,20 @@
     </div>
   </div>
 
+  <!-- MÀN MINI-GAME: EM CÓ THƯƠNG ANH KHÔNG -->
+  <div id="love-game-screen">
+    <div class="game-card" id="game-card">
+      <div class="lock-badge">ONE QUICK QUESTION • FOR NU</div>
+      <h2 class="game-question">Nu có thương anh không? 🥺</h2>
+      <p class="game-sub" id="game-hint">Trả lời thật lòng mới được mở quà tuổi 21 nha!</p>
+
+      <div class="game-actions">
+        <button class="btn-vintage" id="btn-yes" onclick="sayYes()">Có chứ ♥</button>
+        <button id="btn-no" onmouseover="dodgeNo()" ontouchstart="dodgeNo()" onclick="dodgeNo()">Không</button>
+      </div>
+    </div>
+  </div>
+
   <!-- NỘI DUNG CHÍNH -->
   <div class="container">
     <header>
@@ -532,8 +665,7 @@
         <div class="polaroid-card" onclick="this.classList.toggle('flipped')">
           <div class="polaroid-inner">
             <div class="polaroid-front">
-              <!-- Thay anh1.jpg bằng tên ảnh thật của Nu -->
-              <img src="anh1.jpg" alt="Nu 1">
+              <img src="anh1.jpg.jpg" alt="Nu 1">
               <div class="polaroid-caption">Nét xinh dịu dàng</div>
             </div>
             <div class="polaroid-back">
@@ -546,8 +678,7 @@
         <div class="polaroid-card" onclick="this.classList.toggle('flipped')">
           <div class="polaroid-inner">
             <div class="polaroid-front">
-              <!-- Thay anh2.jpg bằng tên ảnh thật của Nu -->
-              <img src="anh2.jpg" alt="Nu 2">
+              <img src="anh2.jpg.jpg" alt="Nu 2">
               <div class="polaroid-caption">Nụ cười tỏa nắng</div>
             </div>
             <div class="polaroid-back">
@@ -560,8 +691,7 @@
         <div class="polaroid-card" onclick="this.classList.toggle('flipped')">
           <div class="polaroid-inner">
             <div class="polaroid-front">
-              <!-- Thay anh3.jpg bằng tên ảnh thật của Nu -->
-              <img src="anh3.jpg" alt="Nu 3">
+              <img src="anh3.jpg.jpg" alt="Nu 3">
               <div class="polaroid-caption">Hẹn ngày gặp mặt</div>
             </div>
             <div class="polaroid-back">
@@ -590,7 +720,7 @@
           Cảm ơn em vì đã xuất hiện, mang đến thật nhiều năng lượng ấm áp và những câu chuyện dễ thương mỗi ngày. Chúc Nu tuổi mới luôn rạng rỡ, mạnh khỏe, mọi dự định đều suôn sẻ và lúc nào cũng giữ nụ cười tươi trên môi.
         </p>
         <p style="margin-top: 8px;">
-          Hẹn một ngày gần nhất anh vào gặp em, mình sẽ cùng đi ăn thật ngon, chụp thật nhiều ảnh và bù đắp lại hết những ngày xa nhau nhé!
+          Hẹn Tết Ta này em ra Nha Trang gặp anh, rồi hai đứa mình cùng lên Đà Lạt nhé! Anh mong tới ngày đó lắm để được đi chơi, chụp thật nhiều ảnh và bù đắp lại hết những ngày xa nhau.
         </p>
         <p style="margin-top: 12px; text-align: right; font-family: 'Dancing Script', cursive; font-size: 22px; color: var(--pink-deep);">
           Thương em thật nhiều,<br>Harry của em ♥
@@ -598,20 +728,25 @@
       </div>
     </div>
 
-    <!-- PHẦN 4: RÚT VOUCHER ĐẶC QUYỀN -->
+    <!-- PHẦN 4: HỘP QUÀ BÍ MẬT (SỐ 5 + SỐ 7) -->
     <div class="card-vintage">
       <div class="washi-tape"></div>
-      <h2 class="section-title">Hộp Quà Đặc Quyền 🎁</h2>
-      <p style="font-size: 14px; color: #7a4e56; margin-bottom: 14px;">Bấm nút để rút ngẫu nhiên 1 thẻ đặc quyền sinh nhật (chụp màn hình gửi anh để lưu phiếu nhé!)</p>
-      <button class="btn-vintage" onclick="drawVoucher()">✨ Rút thẻ quà tặng</button>
-      <div class="voucher-result" id="voucher-result">
-        ??? Bấm nút phía trên để mở khóa quà ???
+      <h2 class="section-title">Hộp Quà Bí Mật 🎁</h2>
+      <p style="font-size: 14px; color: #7a4e56;">Chạm vào hộp quà bên dưới để kiểm tra tín hiệu bất ngờ dành cho Nu!</p>
+
+      <div class="gift-box-icon" id="gift-icon" onclick="openSurpriseBox()">🎁</div>
+      <br>
+      <button class="btn-vintage" id="surprise-btn" onclick="openSurpriseBox()">✨ Mở hộp quà bí mật</button>
+
+      <div class="surprise-box" id="surprise-box">
+        <span class="signal-tag">🔒 TRẠNG THÁI: ĐANG NIÊM PHONG</span>
+        <span>Bấm nút phía trên để dò tín hiệu bất ngờ...</span>
       </div>
     </div>
   </div>
 
   <script>
-    // 1. Xử lý mật khẩu 1312
+    // 1. Mật khẩu 1312
     let currentPass = "";
     const CORRECT_PASS = "1312";
 
@@ -626,76 +761,4 @@
       if (currentPass.length < 4) {
         currentPass += num;
         updateDots();
-        document.getElementById('error-msg').innerText = "";
-        if (currentPass.length === 4) {
-          setTimeout(checkPass, 200);
-        }
-      }
-    }
-
-    function clearPass() {
-      currentPass = "";
-      updateDots();
-      document.getElementById('error-msg').innerText = "";
-    }
-
-    function checkPass() {
-      if (currentPass === CORRECT_PASS) {
-        document.getElementById('lock-screen').classList.add('unlocked');
-        fireConfetti();
-      } else {
-        document.getElementById('error-msg').innerText = "Sai mật mã rồi công chúa ơi, thử lại nhé! (Gợi ý: 1312)";
-        currentPass = "";
-        updateDots();
-      }
-    }
-
-    // 2. Pháo hoa giấy tone hồng vintage
-    function fireConfetti() {
-      confetti({
-        particleCount: 90,
-        spread: 75,
-        origin: { y: 0.6 },
-        colors: ['#f4b8c4', '#d87a8d', '#a8485b', '#fff0f3', '#d4a373']
-      });
-    }
-
-    // 3. Thổi nến
-    function blowCandle() {
-      document.getElementById('flame').classList.add('out');
-      document.getElementById('wish-text').style.display = 'block';
-      document.getElementById('blow-btn').innerText = '✨ Điều ước đã được gửi đi!';
-      fireConfetti();
-    }
-
-    // 4. Mở phong bì thư
-    function openLetter() {
-      document.getElementById('seal-wrapper').style.display = 'none';
-      document.getElementById('letter-content').classList.add('open');
-      fireConfetti();
-    }
-
-    // 5. Rút Voucher ngẫu nhiên (phiên bản yêu xa / hẹn ngày gặp)
-    const vouchers = [
-      "🧋 Voucher 1 ly trà sữa full topping ship tận cửa (anh đặt giao tận nơi cho em)",
-      "📸 Thẻ Hẹn Gặp: 1 buổi đi chụp ảnh dạo cháy máy ngay ngày đầu tiên anh vào thăm em",
-      "🍽️ Voucher 1 bữa tối tự chọn món em thích nhất (có hiệu lực ngay khi hai đứa gặp nhau)",
-      "💄 Voucher 1 món mỹ phẩm / phụ kiện xinh xắn gửi thẳng tới nhà công chúa",
-      "🌟 Thẻ Quyền Năng: 1 điều ước bất kỳ anh không được từ chối!"
-    ];
-
-    function drawVoucher() {
-      const resultBox = document.getElementById('voucher-result');
-      let count = 0;
-      const interval = setInterval(() => {
-        resultBox.innerText = vouchers[Math.floor(Math.random() * vouchers.length)];
-        count++;
-        if (count > 12) {
-          clearInterval(interval);
-          fireConfetti();
-        }
-      }, 80);
-    }
-  </script>
-</body>
-</html>
+        document.
