@@ -745,20 +745,163 @@
     </div>
   </div>
 
-  <script>
-    // 1. Mật khẩu 1312
+<script>
     let currentPass = "";
     const CORRECT_PASS = "1312";
 
     function updateDots() {
-      const dots = document.querySelectorAll('.dot');
+      const dots = document.querySelectorAll("#dots .dot");
       dots.forEach((dot, idx) => {
-        dot.classList.toggle('filled', idx < currentPass.length);
+        dot.classList.toggle("filled", idx < currentPass.length);
       });
     }
 
     function pressKey(num) {
       if (currentPass.length < 4) {
-        currentPass += num;
+        currentPass += String(num);
         updateDots();
-        document.
+        document.getElementById("error-msg").textContent = "";
+        if (currentPass.length === 4) {
+          setTimeout(checkPass, 180);
+        }
+      }
+    }
+
+    function clearPass() {
+      currentPass = "";
+      updateDots();
+      document.getElementById("error-msg").textContent = "";
+    }
+
+    function checkPass() {
+      if (currentPass === CORRECT_PASS) {
+        const lockEl = document.getElementById("lock-screen");
+        const gameEl = document.getElementById("love-game-screen");
+        if (lockEl) lockEl.classList.add("unlocked");
+        setTimeout(() => {
+          if (gameEl) gameEl.classList.add("show");
+        }, 400);
+      } else {
+        document.getElementById("error-msg").textContent = "Sai mật mã rồi công chúa ơi, thử lại nhé! (Gợi ý: 1312)";
+        currentPass = "";
+        updateDots();
+      }
+    }
+
+    // Hỗ trợ gõ luôn bằng bàn phím số trên máy tính cho tiện test
+    document.addEventListener("keydown", function (e) {
+      const lockScreen = document.getElementById("lock-screen");
+      if (!lockScreen || lockScreen.classList.contains("unlocked")) return;
+      if (e.key >= "0" && e.key <= "9") {
+        pressKey(e.key);
+      } else if (e.key === "Backspace") {
+        clearPass();
+      } else if (e.key === "Enter") {
+        checkPass();
+      }
+    });
+
+    const noTexts = [
+      "Hông được chọn cái này đâu 🥺",
+      "Ủa bấm nhầm nút hả?",
+      "Thử lại đi công chúa ơi 💕",
+      "Nút này chạy trốn rồi nè!",
+      "Chỉ có nút 'Có chứ ♥' mới bấm được thôi!"
+    ];
+    let noCount = 0;
+
+    function dodgeNo() {
+      const btnNo = document.getElementById("btn-no");
+      const card = document.getElementById("game-card");
+      const hint = document.getElementById("game-hint");
+      if (!btnNo || !card) return;
+
+      const maxX = Math.max(20, card.clientWidth - btnNo.offsetWidth - 32);
+      const maxY = Math.max(90, card.clientHeight - btnNo.offsetHeight - 32);
+
+      const randomX = Math.floor(16 + Math.random() * (maxX - 16));
+      const randomY = Math.floor(80 + Math.random() * (maxY - 80));
+
+      btnNo.style.position = "absolute";
+      btnNo.style.left = randomX + "px";
+      btnNo.style.top = randomY + "px";
+      btnNo.textContent = noTexts[noCount % noTexts.length];
+      if (hint) hint.textContent = "Hehe, bắt được nút 'Không' hơi khó à nha 😆";
+      noCount++;
+    }
+
+    function sayYes() {
+      fireConfetti();
+      const gameEl = document.getElementById("love-game-screen");
+      if (gameEl) {
+        gameEl.classList.add("done");
+        setTimeout(() => {
+          gameEl.style.display = "none";
+        }, 550);
+      }
+    }
+
+    function fireConfetti() {
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: 95,
+          spread: 80,
+          origin: { y: 0.6 },
+          colors: ["#f4b8c4", "#d87a8d", "#a8485b", "#fff0f3", "#d4a373"]
+        });
+      }
+    }
+
+    function blowCandle() {
+      const flame = document.getElementById("flame");
+      const wish = document.getElementById("wish-text");
+      const btn = document.getElementById("blow-btn");
+      if (flame) flame.classList.add("out");
+      if (wish) wish.style.display = "block";
+      if (btn) btn.textContent = "✨ Điều ước đã được gửi đi!";
+      fireConfetti();
+    }
+
+    function openLetter() {
+      const seal = document.getElementById("seal-wrapper");
+      const content = document.getElementById("letter-content");
+      if (seal) seal.style.display = "none";
+      if (content) content.classList.add("open");
+      fireConfetti();
+    }
+
+    const surpriseStages = [
+      {
+        tag: "🎊 TÈN TEN! HỘP QUÀ ẢO ĐÃ MỞ",
+        text: "Bên trong chiếc hộp này là 999 cái ôm từ xa, 1 bầu trời pháo hoa... còn món quà thật thì đang được giữ bí mật 100% để tạo bất ngờ cho em ngoài đời nhé!"
+      },
+      {
+        tag: "📡 TÍN HIỆU BÍ MẬT • MỨC ĐỘ BẤT NGỜ: 100%",
+        text: "Hệ thống xác nhận: Quà sinh nhật tuổi 21 đã được chuẩn bị xong xuôi và khóa két an toàn. Không ai được phép tiết lộ trước giờ G!"
+      },
+      {
+        tag: "🎀 LỜI NHẮN TỪ NGƯỜI GỬI",
+        text: "Hộp quà trên web chỉ là màn khởi động nhẹ thôi công chúa ơi — hãy cứ tận hưởng trọn vẹn ngày 13/12 thật vui, điều bất ngờ thật sự đang chờ phía trước!"
+      }
+    ];
+    let stageIndex = 0;
+
+    function openSurpriseBox() {
+      const box = document.getElementById("surprise-box");
+      const icon = document.getElementById("gift-icon");
+      const btn = document.getElementById("surprise-btn");
+      if (!box) return;
+
+      box.innerHTML = '<span class="signal-tag">⏳ ĐANG DÒ TÍN HIỆU QUÀ TẶNG...</span><span>Vui lòng chờ một chút nhé công chúa...</span>';
+      if (icon) icon.textContent = "✨";
+
+      setTimeout(() => {
+        const current = surpriseStages[stageIndex % surpriseStages.length];
+        box.innerHTML = '<span class="signal-tag">' + current.tag + '</span><span>' + current.text + '</span>';
+        if (icon) icon.textContent = "💝";
+        if (btn) btn.textContent = "🔄 Kiểm tra lại tín hiệu";
+        fireConfetti();
+        stageIndex++;
+      }, 750);
+    }
+  </script>
