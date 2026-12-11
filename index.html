@@ -30,18 +30,87 @@
     body {
       font-family: 'Quicksand', sans-serif;
       background-color: var(--bg-cream);
-      background-image: radial-gradient(var(--pink-pastel) 1px, transparent 1px);
-      background-size: 22px 22px;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(244, 184, 196, 0.34) 0%, transparent 42%),
+        radial-gradient(circle at 88% 24%, rgba(250, 225, 229, 0.75) 0%, transparent 45%),
+        radial-gradient(circle at 25% 82%, rgba(216, 122, 141, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 82% 85%, rgba(212, 163, 115, 0.14) 0%, transparent 44%),
+        radial-gradient(rgba(216, 122, 141, 0.22) 1.1px, transparent 1.1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
       color: var(--brown-ink);
       min-height: 100vh;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* --- LỚP TRANG TRÍ NỀN VINTAGE DỊU DÀNG --- */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(48px);
+      opacity: 0.45;
+    }
+
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: #f6c4cf;
+      top: -60px;
+      left: -60px;
+    }
+
+    .orb-2 {
+      width: 320px;
+      height: 320px;
+      background: #fce4e9;
+      bottom: -80px;
+      right: -70px;
+    }
+
+    .floating-motif {
+      position: absolute;
+      bottom: -40px;
+      font-size: 18px;
+      color: var(--pink-vintage);
+      opacity: 0;
+      animation: floatUpSoft linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUpSoft {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.34;
+      }
+      50% {
+        transform: translateY(-50vh) translateX(12px) rotate(8deg);
+        opacity: 0.28;
+      }
+      85% {
+        opacity: 0.22;
+      }
+      100% {
+        transform: translateY(-108vh) translateX(-10px) rotate(-6deg);
+        opacity: 0;
+      }
     }
 
     /* --- MÀN HÌNH KHÓA MẬT MÃ --- */
     #lock-screen {
       position: fixed;
       inset: 0;
-      background: linear-gradient(135deg, #fbe4e8 0%, #f7d1d8 100%);
+      background: linear-gradient(145deg, #fce8ec 0%, #f8d4dc 55%, #f5c3cf 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -59,13 +128,14 @@
     }
 
     .lock-card {
-      background: var(--paper-color);
+      background: rgba(255, 250, 247, 0.96);
       border: 2px dashed var(--pink-vintage);
       border-radius: 24px;
       padding: 32px 24px;
       max-width: 360px;
       width: 100%;
-      box-shadow: 0 12px 30px rgba(168, 72, 91, 0.15);
+      box-shadow: 0 14px 34px rgba(168, 72, 91, 0.16);
+      backdrop-filter: blur(6px);
     }
 
     .lock-badge {
@@ -132,7 +202,7 @@
       color: var(--pink-deep);
       cursor: pointer;
       transition: all 0.15s;
-      box-shadow: 0 4px 10px rgba(216, 122, 141, 0.1);
+      box-shadow: 0 4px 10px rgba(216, 122, 141, 0.12);
     }
 
     .key-btn:active {
@@ -152,7 +222,7 @@
     #love-game-screen {
       position: fixed;
       inset: 0;
-      background: linear-gradient(135deg, #fbe4e8 0%, #f7d1d8 100%);
+      background: linear-gradient(145deg, #fce8ec 0%, #f8d4dc 55%, #f5c3cf 100%);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -173,13 +243,13 @@
     }
 
     .game-card {
-      background: var(--paper-color);
+      background: rgba(255, 250, 247, 0.96);
       border: 2px dashed var(--pink-vintage);
       border-radius: 24px;
       padding: 32px 24px;
       max-width: 380px;
       width: 100%;
-      box-shadow: 0 12px 30px rgba(168, 72, 91, 0.15);
+      box-shadow: 0 14px 34px rgba(168, 72, 91, 0.16);
       position: relative;
       min-height: 280px;
       display: flex;
@@ -224,10 +294,68 @@
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(168, 72, 91, 0.1);
+    }
+
+    /* --- MÀN HIỆN LỜI NGỌT SAU KHI CHỌN CÓ --- */
+    #yes-love-banner {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(145deg, #fce8ec 0%, #f8d4dc 55%, #f5c3cf 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1001;
+      padding: 24px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    #yes-love-banner.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    #yes-love-banner.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .love-popup-card {
+      background: rgba(255, 250, 247, 0.97);
+      border: 2px dashed var(--pink-vintage);
+      border-radius: 26px;
+      padding: 36px 26px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 14px 34px rgba(168, 72, 91, 0.18);
+      animation: popSoft 0.5s ease;
+    }
+
+    .love-popup-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 38px;
+      color: var(--pink-deep);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .love-popup-sub {
+      font-size: 13.5px;
+      color: #8a5a63;
+    }
+
+    @keyframes popSoft {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
     }
 
     /* --- NỘI DUNG CHÍNH --- */
     .container {
+      position: relative;
+      z-index: 1;
       max-width: 680px;
       margin: 0 auto;
       padding: 36px 20px 80px;
@@ -241,6 +369,7 @@
 
     .vintage-date {
       display: inline-block;
+      background: rgba(255, 250, 247, 0.78);
       border-top: 1px solid var(--pink-vintage);
       border-bottom: 1px solid var(--pink-vintage);
       padding: 4px 16px;
@@ -268,12 +397,13 @@
     }
 
     .card-vintage {
-      background: var(--paper-color);
+      background: rgba(255, 250, 247, 0.94);
       border: 1.5px solid var(--pink-pastel);
       border-radius: 20px;
       padding: 28px 20px;
       margin-bottom: 32px;
-      box-shadow: 0 8px 24px rgba(168, 72, 91, 0.08);
+      box-shadow: 0 10px 26px rgba(168, 72, 91, 0.09);
+      backdrop-filter: blur(4px);
       position: relative;
       text-align: center;
     }
@@ -285,9 +415,9 @@
       transform: translateX(-50%) rotate(-2deg);
       width: 110px;
       height: 26px;
-      background: rgba(244, 184, 196, 0.65);
-      border-left: 2px dashed rgba(255,255,255,0.6);
-      border-right: 2px dashed rgba(255,255,255,0.6);
+      background: rgba(244, 184, 196, 0.75);
+      border-left: 2px dashed rgba(255,255,255,0.65);
+      border-right: 2px dashed rgba(255,255,255,0.65);
     }
 
     .section-title {
@@ -579,6 +709,18 @@
 </head>
 <body>
 
+  <!-- LỚP NỀN VINTAGE HỒNG DỊU DÀNG -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <span class="floating-motif" style="left: 8%; animation-duration: 15s; animation-delay: 0s;">🎀</span>
+    <span class="floating-motif" style="left: 22%; animation-duration: 18s; animation-delay: 3s; font-size: 15px;">♡</span>
+    <span class="floating-motif" style="left: 38%; animation-duration: 16s; animation-delay: 6s;">🌸</span>
+    <span class="floating-motif" style="left: 56%; animation-duration: 19s; animation-delay: 2s; font-size: 15px;">✨</span>
+    <span class="floating-motif" style="left: 72%; animation-duration: 17s; animation-delay: 5s;">🎀</span>
+    <span class="floating-motif" style="left: 88%; animation-duration: 20s; animation-delay: 8s; font-size: 15px;">♡</span>
+  </div>
+
   <!-- MÀN HÌNH KHÓA -->
   <div id="lock-screen">
     <div class="lock-card">
@@ -622,6 +764,14 @@
         <button class="btn-vintage" id="btn-yes" onclick="sayYes()">Có chứ ♥</button>
         <button id="btn-no" onmouseover="dodgeNo()" ontouchstart="dodgeNo()" onclick="dodgeNo()">Không</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MÀN HIỆN LỜI NGỌT SAU KHI CHỌN CÓ -->
+  <div id="yes-love-banner">
+    <div class="love-popup-card">
+      <div class="love-popup-text">Anh iu em bé của anh nhiều lắm :3 💕</div>
+      <p class="love-popup-sub">Đang mở góc sinh nhật tuổi 21 dành riêng cho Nu...</p>
     </div>
   </div>
 
@@ -745,7 +895,7 @@
     </div>
   </div>
 
-<script>
+  <script>
     let currentPass = "";
     const CORRECT_PASS = "1312";
 
@@ -788,7 +938,6 @@
       }
     }
 
-    // Hỗ trợ gõ luôn bằng bàn phím số trên máy tính cho tiện test
     document.addEventListener("keydown", function (e) {
       const lockScreen = document.getElementById("lock-screen");
       if (!lockScreen || lockScreen.classList.contains("unlocked")) return;
@@ -802,12 +951,22 @@
     });
 
     const noTexts = [
-      "Hông được chọn cái này đâu 🥺",
-      "Ủa bấm nhầm nút hả?",
-      "Thử lại đi công chúa ơi 💕",
-      "Nút này chạy trốn rồi nè!",
-      "Chỉ có nút 'Có chứ ♥' mới bấm được thôi!"
+      "Bà xã hong thương tui hả :( 🥺",
+      "Bé ơi hình như em chọn sai òi huhu 😭",
+      "Bé con suy nghĩ lại đi nhó :3 💕",
+      "Nu iu dấu của anh chọn sai ùi 🙈",
+      "Ủa bấm nhầm nút hả bà xã ơi >_<",
+      "Nút này chạy trốn rùi nè :3 😆",
+      "Chỉ có nút 'Có chứ ♥' mới bấm được thui nha!"
     ];
+
+    const noHints = [
+      "Huhu, bắt được nút 'Không' hơi khó à nha :(",
+      "Bé con định bấm nhầm sang bên kia đúng hông :3",
+      "Suy nghĩ lại đi mà bà xã ơi 🥺",
+      "Nu iu dấu bấm 'Có chứ ♥' đi cho anh mở quà nha 💕"
+    ];
+
     let noCount = 0;
 
     function dodgeNo() {
@@ -816,28 +975,54 @@
       const hint = document.getElementById("game-hint");
       if (!btnNo || !card) return;
 
-      const maxX = Math.max(20, card.clientWidth - btnNo.offsetWidth - 32);
-      const maxY = Math.max(90, card.clientHeight - btnNo.offsetHeight - 32);
+      const cardRect = card.getBoundingClientRect();
+      const btnWidth = btnNo.offsetWidth || 160;
+      const btnHeight = btnNo.offsetHeight || 44;
 
-      const randomX = Math.floor(16 + Math.random() * (maxX - 16));
-      const randomY = Math.floor(80 + Math.random() * (maxY - 80));
+      const minX = Math.max(12, cardRect.left - 20);
+      const maxX = Math.max(minX + 40, Math.min(window.innerWidth - btnWidth - 16, cardRect.right - btnWidth + 20));
+      const minY = Math.max(24, cardRect.top + 90);
+      const maxY = Math.max(minY + 40, Math.min(window.innerHeight - btnHeight - 24, cardRect.bottom + 55));
 
-      btnNo.style.position = "absolute";
+      const randomX = Math.floor(minX + Math.random() * (maxX - minX));
+      const randomY = Math.floor(minY + Math.random() * (maxY - minY));
+
+      btnNo.style.position = "fixed";
       btnNo.style.left = randomX + "px";
       btnNo.style.top = randomY + "px";
+      btnNo.style.zIndex = "1000";
       btnNo.textContent = noTexts[noCount % noTexts.length];
-      if (hint) hint.textContent = "Hehe, bắt được nút 'Không' hơi khó à nha 😆";
+
+      if (hint) {
+        hint.textContent = noHints[noCount % noHints.length];
+      }
       noCount++;
     }
 
     function sayYes() {
-      fireConfetti();
+      const btnNo = document.getElementById("btn-no");
       const gameEl = document.getElementById("love-game-screen");
+      const banner = document.getElementById("yes-love-banner");
+
+      if (btnNo) btnNo.style.display = "none";
       if (gameEl) {
-        gameEl.classList.add("done");
+        gameEl.classList.remove("show");
+        gameEl.style.display = "none";
+      }
+
+      fireConfetti();
+
+      if (banner) {
+        banner.classList.remove("fade-out");
+        banner.classList.add("show");
+
         setTimeout(() => {
-          gameEl.style.display = "none";
-        }, 550);
+          banner.classList.add("fade-out");
+          setTimeout(() => {
+            banner.classList.remove("show");
+            banner.style.display = "none";
+          }, 800);
+        }, 13000);
       }
     }
 
@@ -905,3 +1090,5 @@
       }, 750);
     }
   </script>
+</body>
+</html>
