@@ -178,7 +178,7 @@
     to { transform: rotate(360deg); }
   }
 
-  /* ================= MÀN HÌNH KHÓA PHONG BÌ DẤU SÁP ================= */
+  /* ================= 1. MÀN HÌNH KHÓA PHONG BÌ DẤU SÁP ================= */
   .lock-screen {
     position: relative;
     z-index: 10;
@@ -251,14 +251,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 56px;
-    height: 56px;
+    width: 58px;
+    height: 58px;
     border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #ff5c8d, #b8184d 72%, #8e0f39);
     color: #fff3b0;
     font-family: 'Cormorant Garamond', serif;
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 0.98rem;
     box-shadow: 0 6px 16px rgba(184, 24, 77, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.35);
     margin: 0 auto 10px;
   }
@@ -397,7 +397,7 @@
     }
   }
 
-  /* ================= MINI-GAME "NU CÓ THƯƠNG ANH KHÔNG?" ================= */
+  /* ================= 2. MINI-GAME "NU CÓ THƯƠNG ANH KHÔNG?" ================= */
   .love-gate {
     display: none;
     position: relative;
@@ -421,8 +421,8 @@
   .love-card {
     position: relative;
     width: 100%;
-    max-width: 420px;
-    min-height: 300px;
+    max-width: 430px;
+    min-height: 315px;
     background: rgba(255, 253, 253, 0.96);
     border-radius: 26px;
     padding: 32px 22px;
@@ -444,9 +444,19 @@
   }
 
   .love-hint {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--ink-soft);
-    margin-bottom: 24px;
+    margin-bottom: 12px;
+  }
+
+  .love-no-tease {
+    min-height: 28px;
+    margin-bottom: 16px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--rose-deep);
+    padding: 0 8px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
   }
 
   .love-actions {
@@ -505,7 +515,7 @@
     animation: fadeInSoft 0.4s ease;
   }
 
-  /* ================= TRANG CHÍNH SINH NHẬT ================= */
+  /* ================= 3. TRANG CHÍNH SINH NHẬT ================= */
   .main-birthday {
     display: none;
     position: relative;
@@ -854,8 +864,68 @@
     color: var(--ink-soft);
   }
 
-  /* ================= BỨC THƯ TAY ================= */
+  /* ================= BỨC THƯ TAY & TEM NIÊM PHONG C & H ================= */
+  .letter-envelope-box {
+    background: linear-gradient(180deg, #fff8fa 0%, #ffedf3 100%);
+    border: 2px dashed rgba(214, 40, 99, 0.38);
+    border-radius: 22px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: all 0.35s ease;
+  }
+
+  .letter-envelope-box.opened {
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-align: left;
+  }
+
+  .letter-seal-trigger {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: 'Quicksand', sans-serif;
+  }
+
+  .wax-seal-ch {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ff5c8d, #b8184d 72%, #870c36);
+    color: #fff3b0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(184, 24, 77, 0.35), inset 0 2px 5px rgba(255, 255, 255, 0.35);
+    transition: transform 0.25s ease;
+  }
+
+  .letter-seal-trigger:hover .wax-seal-ch {
+    transform: scale(1.07) rotate(-4deg);
+  }
+
+  .seal-caption-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.75rem;
+    color: var(--rose-deep);
+  }
+
+  .seal-caption-sub {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
   .letter-paper {
+    display: none;
     background:
       linear-gradient(#fffdfd, #fffdfd) padding-box,
       repeating-linear-gradient(
@@ -869,10 +939,15 @@
     border: 1px solid rgba(214, 40, 99, 0.16);
   }
 
+  .letter-paper.revealed {
+    display: block;
+    animation: fadeInSoft 0.55s ease;
+  }
+
   .letter-body p {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.24rem;
-    line-height: 1.72;
+    font-size: 1.22rem;
+    line-height: 1.75;
     color: var(--ink);
     margin-bottom: 14px;
   }
@@ -880,12 +955,12 @@
   .letter-sign {
     text-align: right;
     font-family: 'Dancing Script', cursive;
-    font-size: 1.65rem;
+    font-size: 1.7rem;
     color: var(--rose-deep);
-    margin-top: 12px;
+    margin-top: 14px;
   }
 
-  /* ================= ĐOẠN CUỐI TRANG (3 CÂU) ================= */
+  /* ================= MÓN QUÀ NHỎ CUỐI TRANG (3 ĐOẠN TIN NHẮN) ================= */
   .gift-box-area {
     text-align: center;
   }
@@ -921,41 +996,46 @@
   .secret-gift-card {
     display: none;
     margin-top: 20px;
-    padding: 22px 20px;
-    border-radius: 20px;
-    background: linear-gradient(135deg, #fff4f8 0%, #fff9e8 100%);
-    border: 1.5px solid rgba(212, 163, 74, 0.45);
+    text-align: left;
   }
 
   .secret-gift-card.open {
-    display: block;
+    display: grid;
+    gap: 12px;
     animation: fadeInSoft 0.45s ease;
   }
 
-  .secret-gift-title {
-    font-family: 'Dancing Script', cursive;
-    font-size: 1.85rem;
+  .gift-msg-bubble {
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff6f9 0%, #fffaf0 100%);
+    border: 1.5px solid rgba(214, 40, 99, 0.22);
+    box-shadow: 0 6px 16px rgba(214, 40, 99, 0.08);
+  }
+
+  .gift-msg-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
     color: var(--rose-deep);
-    margin-bottom: 10px;
+    background: #ffe3ec;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
   }
 
-  .three-lines-list p {
+  .gift-msg-bubble p {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.24rem;
-    line-height: 1.65;
+    font-size: 1.22rem;
+    line-height: 1.62;
     color: var(--ink);
-    margin-bottom: 8px;
-  }
-
-  .three-lines-list p:last-child {
-    margin-bottom: 0;
   }
 </style>
 </head>
 <body>
 
-  <!-- Nhạc nền Merry-Go-Round of Life (nhacnen.mp3) -->
-  <audio id="bg-music" src="nhacnen.mp3" loop preload="auto"></audio>
+  <!-- Nhạc nền nhacnen.mp3 (tự động dò thêm nhacnen.mp3.mp3 nếu có) -->
+  <audio id="bg-music" loop preload="auto"></audio>
 
   <button id="music-toggle-btn" class="music-btn" type="button" aria-label="Bật hoặc tắt nhạc nền">
     <span class="music-disc">🎵</span>
@@ -979,7 +1059,7 @@
         <span class="postage-stamp">13 • 12</span>
       </div>
 
-      <div class="wax-seal-badge">N ♥ H</div>
+      <div class="wax-seal-badge">C ♥ H</div>
       <h1 class="lock-title">Mở Khóa Bí Mật</h1>
       <p class="lock-subtitle">Bấm chuột hoặc gõ 4 số mật mã dành riêng cho Nu</p>
 
@@ -1015,6 +1095,7 @@
       <div id="love-prompt-group">
         <h2 class="love-question">Nu có thương anh không?</h2>
         <p class="love-hint">Trả lời thật lòng trước khi bước vào thế giới sinh nhật của em nhé 💕</p>
+        <div id="love-no-tease" class="love-no-tease"></div>
         <div class="love-actions" id="love-actions">
           <button id="btn-yes" class="btn-yes" type="button">Có chứ ♥</button>
           <button id="btn-no" class="btn-no" type="button">Không</button>
@@ -1136,43 +1217,78 @@
       </div>
     </section>
 
-    <!-- Bức thư tay -->
+    <!-- Bức thư tay có tem niêm phong C & H -->
     <section class="scrapbook-section">
-      <h2 class="section-heading">Gửi Cô Gái Tuổi 21 Của Anh</h2>
-      <div class="letter-paper">
+      <h2 class="section-heading">Bức Thư Dành Cho Nu</h2>
+
+      <div id="letter-envelope-box" class="letter-envelope-box">
+        <button id="open-letter-seal-btn" class="letter-seal-trigger" type="button">
+          <span class="wax-seal-ch">C &amp; H</span>
+          <span class="seal-caption-title">Chạm vào dấu sáp để mở thư</span>
+          <span class="seal-caption-sub">Niêm phong tình cảm của C &amp; H</span>
+        </button>
+      </div>
+
+      <div id="letter-paper" class="letter-paper">
         <div class="letter-body">
-          <p>Em bé của anh,</p>
+          <p><strong>Gửi Nu thương yêu,</strong></p>
           <p>
-            Chúc mừng sinh nhật tuổi 21 của Nu. Vậy là thêm một năm nữa trôi qua, em lớn thêm một chút, chững chạc hơn một chút, và với anh, em vẫn luôn là cô gái nhỏ đáng yêu khiến anh muốn cưng chiều và gìn giữ thật nhiều.
+            Vậy là cô gái của anh chính thức bước sang tuổi 21 rồi! Chúc mừng sinh nhật em nhé! ❤️
           </p>
           <p>
-            Cảm ơn em vì đã xuất hiện trong cuộc sống của anh, mang theo sự dịu dàng, chân thành và những niềm vui giản dị mà đôi khi chỉ cần nghĩ tới em thôi cũng đủ làm ngày dài bớt mệt mỏi. Dù khoảng cách đôi lúc làm mình nhớ nhau nhiều hơn một chút, anh tin mọi sự kiên nhẫn và thương yêu hôm nay đều sẽ hóa thành những kỷ niệm thật đẹp.
+            Dù sinh nhật năm nay anh vẫn chưa thể ở bên cạnh em, chỉ có thể gửi những lời yêu thương qua màn hình và cách nhau bởi một khoảng cách địa lý, anh vẫn muốn dành tặng em một điều gì đó thật đặc biệt. Anh hy vọng góc nhỏ này có thể mang đến cho em một chút bất ngờ, một chút niềm vui và giúp em cảm nhận được rằng luôn có người mong em có một ngày sinh nhật thật trọn vẹn.
           </p>
           <p>
-            Bước sang tuổi 21, anh chúc em luôn mạnh khỏe, bình an, học tập suôn sẻ, tự tin chạm tới những mục tiêu em đang cố gắng và luôn giữ được nụ cười tươi tắn nhất trên môi. Chuyện gì khó quá cứ từ từ, luôn có anh ở phía sau lắng nghe và đồng hành cùng em.
+            Trước tiên, anh muốn cảm ơn em vì đã xuất hiện trong cuộc sống của anh. Cảm ơn em vì đã trao cho anh cơ hội được làm quen, được tìm hiểu và dần dần dành tình cảm cho em. Có lẽ đôi khi những cuộc trò chuyện tưởng chừng rất bình thường, những câu chuyện vu vơ hay những khoảnh khắc vui vẻ mỗi ngày lại chính là điều khiến anh cảm thấy vui và trân trọng nhất. Anh thật sự biết ơn vì giữa rất nhiều người, chúng ta đã có cơ hội gặp gỡ và biết đến nhau. Mong rằng sau này, cả hai vẫn sẽ có thật nhiều câu chuyện để kể, thật nhiều niềm vui để chia sẻ và cùng nhau tạo nên những kỷ niệm thật đẹp.
           </p>
           <p>
-            Chúc em có một ngày sinh nhật thật trọn vẹn và ấm áp. Yêu em nhiều hơn hôm qua, và ít hơn ngày mai một chút.
+            Bước sang tuổi 21, anh mong em luôn mạnh khỏe, bình an, vui vẻ và tự tin theo đuổi những điều mình yêu thích. Đặc biệt, anh biết sắp tới em có dự định học TOEIC, nên anh chúc em sẽ có thật nhiều động lực và sự kiên trì trên hành trình này. Sẽ có những lúc việc học không dễ dàng, đôi khi hơi mệt mỏi hay cảm thấy tiến bộ chưa được như mong đợi, nhưng anh hy vọng em đừng vì thế mà nản lòng nhé. Cứ từng bước cố gắng, anh tin rằng những nỗ lực của em rồi sẽ mang lại kết quả xứng đáng.
+          </p>
+          <p>
+            Anh cũng biết năm sau sẽ là một cột mốc khá đặc biệt khi em chuẩn bị tốt nghiệp và chính thức khép lại quãng đời sinh viên để bước sang một chặng đường mới. Anh chúc em mọi việc học tập đều thuận lợi, hoàn thành thật tốt những mục tiêu còn dang dở và có một kết quả tốt đẹp khi ra trường. Với công việc hiện tại, anh mong em luôn gặp được những điều thuận lợi, có thêm nhiều cơ hội để học hỏi, phát triển bản thân và ngày càng tự tin hơn với những gì mình đang làm. Hy vọng dù con đường phía trước có đôi chút thử thách, em vẫn luôn giữ được sự nhiệt huyết, tìm thấy niềm vui trong công việc và từng bước tiến gần hơn đến những điều em mong muốn.
+          </p>
+          <p>
+            Và anh cũng đang rất mong đến Tết Ta này, khi em có thể ra Nha Trang gặp anh. Mình sẽ cùng nhau lên Đà Lạt, đi dạo, khám phá những nơi thật đẹp, thưởng thức những món ăn ngon, chụp thật nhiều ảnh và tạo thêm những kỷ niệm đáng nhớ nhé. Anh mong ngày ấy lắm, bởi sau tất cả những lần chỉ có thể trò chuyện qua màn hình, điều anh muốn nhất vẫn là được cùng em trải nghiệm những điều bình dị ngoài đời thực. Anh hy vọng chuyến đi ấy sẽ trở thành một trong những kỷ niệm thật đẹp của cả hai, để sau này khi nhìn lại, chúng ta vẫn có thể mỉm cười vì đã có một khoảng thời gian đáng nhớ bên nhau.
+          </p>
+          <p>
+            Cuối cùng, chúc Nu tuổi 21 thật rực rỡ! Mong em có đủ sức khỏe để làm những điều mình muốn, đủ kiên nhẫn để vượt qua những thử thách, đủ may mắn để gặp những điều tốt đẹp và đủ tự tin để luôn là chính mình. Mong rằng tuổi mới sẽ mở ra thật nhiều cánh cửa mới, mang đến cho em những trải nghiệm đáng nhớ và những thành quả mà em luôn mong đợi.
+          </p>
+          <p>
+            Cảm ơn em một lần nữa vì đã đến, vì đã cho anh cơ hội được biết đến một cô gái đáng yêu như em. Anh không biết tương lai sẽ có những điều gì đang chờ đợi chúng ta, nhưng anh hy vọng cả hai sẽ luôn trân trọng những gì đang có, cùng nhau chia sẻ niềm vui, động viên nhau khi khó khăn và có thêm thật nhiều ngày tháng đáng nhớ.
+          </p>
+          <p>
+            <strong>Chúc mừng sinh nhật em, cô gái tuổi 21 của anh!</strong>
+          </p>
+          <p>
+            <strong>Thương em thật nhiều.</strong>
           </p>
         </div>
-        <div class="letter-sign">Thương em, Harry của Nu ♥</div>
+        <div class="letter-sign">Harry của em ♥</div>
       </div>
     </section>
 
-    <!-- Đoạn cuối trang (3 câu) -->
+    <!-- Món quà nhỏ cuối trang (3 đoạn tin nhắn) -->
     <section class="scrapbook-section gift-box-area">
       <h2 class="section-heading">Món Quà Nhỏ Cuối Trang</h2>
       <button id="open-gift-btn" class="gift-trigger" type="button">
         <span class="gift-icon">🎁</span>
-        <span class="gift-trigger-label">Chạm để mở hộp quà bí mật</span>
+        <span class="gift-trigger-label">Chạm để mở 3 tin nhắn bí mật</span>
       </button>
 
       <div id="secret-gift-card" class="secret-gift-card">
-        <h3 class="secret-gift-title">Lời Nhắn Gửi Em ✨</h3>
-        <div class="three-lines-list">
-          <p>Chúc Nu tuổi 21 luôn bình yên, mạnh khỏe và rạng rỡ theo cách riêng của em.</p>
-          <p>Cảm ơn em đã mang lại thật nhiều thương nhớ và dịu dàng cho những ngày của anh.</p>
-          <p>Mong hai đứa mình sẽ sớm gặp nhau, cùng cười thật nhiều và viết tiếp thật nhiều kỷ niệm đẹp ♥</p>
+        <div class="gift-msg-bubble">
+          <span class="gift-msg-tag">TIN NHẮN 01</span>
+          <p>Gửi đến em 999 cái ôm thật ấm để bù cho những ngày mình chưa thể chạm tay vào nhau nhé cô gái nhỏ của anh 🤗💕</p>
+        </div>
+
+        <div class="gift-msg-bubble">
+          <span class="gift-msg-tag">TIN NHẮN 02</span>
+          <p>Chúc Nu tuổi 21 thật nhiều sức khỏe, bình an, học TOEIC mượt mà và mọi dự định đều nở hoa rực rỡ ✨</p>
+        </div>
+
+        <div class="gift-msg-bubble">
+          <span class="gift-msg-tag">TIN NHẮN 03</span>
+          <p>Hẹn Tết Ta này ở Nha Trang rồi cùng nhau lên Đà Lạt viết tiếp thật nhiều kỷ niệm đáng nhớ nha em bé ♥</p>
         </div>
       </div>
     </section>
@@ -1198,11 +1314,15 @@
   ];
   let wrongIndex = 0;
 
-  // Nhạc nền nhacnen.mp3
+  // Nhạc nền (hỗ trợ cả nhacnen.mp3 và nhacnen.mp3.mp3)
   const bgMusic = document.getElementById("bg-music");
   const musicBtn = document.getElementById("music-toggle-btn");
   const musicLabel = document.getElementById("music-label");
   let isMusicPlaying = false;
+  const audioCandidates = ["nhacnen.mp3", "nhacnen.mp3.mp3"];
+  let candidateIdx = 0;
+
+  bgMusic.src = audioCandidates[0];
 
   function syncMusicUI(playing, labelOverride) {
     isMusicPlaying = playing;
@@ -1228,7 +1348,13 @@
   }
 
   bgMusic.addEventListener("error", () => {
-    syncMusicUI(false, "Chưa tải được nhạc");
+    candidateIdx++;
+    if (candidateIdx < audioCandidates.length) {
+      bgMusic.src = audioCandidates[candidateIdx];
+      bgMusic.load();
+    } else {
+      syncMusicUI(false, "Chưa tải được nhạc");
+    }
   });
 
   musicBtn.addEventListener("click", (e) => {
@@ -1303,14 +1429,12 @@
     renderPinSlots();
   }
 
-  // Click chuột 1 lần trên từng phím
   document.querySelectorAll(".key-btn[data-digit]").forEach((btn) => {
     btn.addEventListener("click", () => handleDigit(btn.dataset.digit));
   });
   document.getElementById("clear-pin-btn").addEventListener("click", clearPin);
   document.getElementById("back-pin-btn").addEventListener("click", backspacePin);
 
-  // Hỗ trợ gõ phím trên laptop khi đang ở màn khóa
   document.addEventListener("keydown", (e) => {
     if (lockScreen.style.display === "none" || isUnlocking) return;
     if (e.key >= "0" && e.key <= "9") {
@@ -1322,13 +1446,24 @@
     }
   });
 
-  // Mini-game nút "Không" chạy trốn
+  // Mini-game nút "Không" chạy trốn + đổi câu trêu luân phiên
   const loveCard = document.getElementById("love-card");
   const btnYes = document.getElementById("btn-yes");
   const btnNo = document.getElementById("btn-no");
+  const loveNoTease = document.getElementById("love-no-tease");
   const lovePromptGroup = document.getElementById("love-prompt-group");
   const loveSweetMsg = document.getElementById("love-sweet-msg");
   const sweetRotatingLine = document.getElementById("sweet-rotating-line");
+
+  const noTeaseLines = [
+    "Không thiệt hả em bé ui 🥺",
+    "Đừng bấm nút này mà, thương anh đi 💕",
+    "Bấm nhầm rồi kìa cô gái ơi :3",
+    "Chạy hoài luôn á, chọn Có chứ đi mà ♥",
+    "Hổng có cửa bấm Không đâu nha bé ơi 🌸",
+    "Dỗi nhẹ rồi đó, bấm lại bên kia đi em ✨"
+  ];
+  let noTeaseIdx = 0;
 
   const sweetLines = [
     "Biết ngay là em thương anh mà ♥",
@@ -1336,7 +1471,17 @@
     "Chuẩn bị bước vào góc sinh nhật nhỏ dành riêng cho Nu nhé..."
   ];
 
+  function rotateNoTease() {
+    loveNoTease.style.opacity = "0";
+    setTimeout(() => {
+      loveNoTease.textContent = noTeaseLines[noTeaseIdx % noTeaseLines.length];
+      noTeaseIdx++;
+      loveNoTease.style.opacity = "1";
+    }, 110);
+  }
+
   function dodgeNoButton() {
+    rotateNoTease();
     const cardRect = loveCard.getBoundingClientRect();
     const btnRect = btnNo.getBoundingClientRect();
     const pad = 16;
@@ -1521,7 +1666,19 @@
     });
   });
 
-  // Hộp quà cuối trang
+  // Mở bức thư bằng dấu sáp C & H
+  const openLetterSealBtn = document.getElementById("open-letter-seal-btn");
+  const letterEnvelopeBox = document.getElementById("letter-envelope-box");
+  const letterPaper = document.getElementById("letter-paper");
+
+  openLetterSealBtn.addEventListener("click", () => {
+    startMusic();
+    letterEnvelopeBox.classList.add("opened");
+    openLetterSealBtn.style.display = "none";
+    letterPaper.classList.add("revealed");
+  });
+
+  // Mở 3 tin nhắn quà cuối trang
   const openGiftBtn = document.getElementById("open-gift-btn");
   const secretGiftCard = document.getElementById("secret-gift-card");
 
