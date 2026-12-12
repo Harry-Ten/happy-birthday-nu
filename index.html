@@ -572,7 +572,7 @@
     transition: opacity 0.3s ease;
   }
 
-  /* Bánh kem + 3 cây nến + khói nến mỏng */
+  /* Bánh kem + 3 cây nến + khói nến rõ nét */
   .cake-stage {
     display: flex;
     flex-direction: column;
@@ -688,20 +688,26 @@
 
   .smoke {
     position: absolute;
-    top: -18px;
+    top: -16px;
     left: 50%;
-    width: 8px;
-    height: 18px;
+    width: 14px;
+    height: 26px;
     border-radius: 999px;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(235, 224, 230, 0.35) 55%, transparent 100%);
-    filter: blur(2.4px);
+    background: radial-gradient(
+      ellipse at center,
+      rgba(150, 114, 134, 0.48) 0%,
+      rgba(176, 146, 162, 0.24) 58%,
+      transparent 100%
+    );
+    filter: blur(2.2px);
     opacity: 0;
-    transform: translateX(-50%) translateY(0) scale(0.6);
+    transform: translateX(-50%) translateY(0) scale(0.55);
     pointer-events: none;
+    z-index: 12;
   }
 
   .smoke.puff {
-    animation: candleSmokeRise 1.95s ease-out forwards;
+    animation: candleSmokeRise 2.2s ease-out forwards;
   }
 
   @keyframes candleSmokeRise {
@@ -709,16 +715,16 @@
       opacity: 0;
       transform: translateX(-50%) translateY(0) scale(0.55);
     }
-    22% {
-      opacity: 0.62;
+    20% {
+      opacity: 0.78;
     }
-    60% {
-      opacity: 0.36;
-      transform: translateX(calc(-50% + var(--smoke-drift, 8px))) translateY(-24px) scale(1.25);
+    58% {
+      opacity: 0.45;
+      transform: translateX(calc(-50% + var(--smoke-drift, 10px))) translateY(-32px) scale(1.35);
     }
     100% {
       opacity: 0;
-      transform: translateX(calc(-50% + calc(var(--smoke-drift, 8px) * 1.6))) translateY(-46px) scale(1.85);
+      transform: translateX(calc(-50% + calc(var(--smoke-drift, 10px) * 1.8))) translateY(-62px) scale(2.05);
     }
   }
 
@@ -906,14 +912,17 @@
     border-radius: 22px;
     padding: 28px 20px;
     text-align: center;
-    transition: all 0.35s ease;
+    transition: opacity 0.35s ease, transform 0.35s ease, padding 0.35s ease;
+  }
+
+  .letter-envelope-box.breaking {
+    opacity: 0;
+    transform: scale(0.95) translateY(-8px);
+    pointer-events: none;
   }
 
   .letter-envelope-box.opened {
-    background: transparent;
-    border: none;
-    padding: 0;
-    text-align: left;
+    display: none;
   }
 
   .letter-seal-trigger {
@@ -947,6 +956,16 @@
     transform: scale(1.07) rotate(-4deg);
   }
 
+  .wax-seal-ch.seal-pop {
+    animation: waxSealBreak 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes waxSealBreak {
+    0% { transform: scale(1) rotate(0deg); opacity: 1; }
+    45% { transform: scale(1.24) rotate(-10deg); opacity: 0.9; box-shadow: 0 0 24px rgba(214, 40, 99, 0.55); }
+    100% { transform: scale(1.55) rotate(14deg); opacity: 0; }
+  }
+
   .seal-caption-title {
     font-family: 'Dancing Script', cursive;
     font-size: 1.75rem;
@@ -976,7 +995,12 @@
 
   .letter-paper.revealed {
     display: block;
-    animation: fadeInSoft 0.55s ease;
+    animation: letterUnfold 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes letterUnfold {
+    from { opacity: 0; transform: translateY(14px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
   .letter-body p {
@@ -1173,15 +1197,15 @@
         <div class="cake-wrapper" aria-label="Bánh kem sinh nhật với 3 ngọn nến">
           <div class="cake-tier tier-top">
             <div class="tier-icing"></div>
-            <div class="candle c-left" style="--smoke-drift:-7px">
+            <div class="candle c-left" style="--smoke-drift:-9px">
               <span class="flame"></span>
               <span class="smoke"></span>
             </div>
-            <div class="candle c-center" style="--smoke-drift:5px">
+            <div class="candle c-center" style="--smoke-drift:6px">
               <span class="flame"></span>
               <span class="smoke"></span>
             </div>
-            <div class="candle c-right" style="--smoke-drift:9px">
+            <div class="candle c-right" style="--smoke-drift:11px">
               <span class="flame"></span>
               <span class="smoke"></span>
             </div>
@@ -1281,7 +1305,7 @@
 
       <div id="letter-envelope-box" class="letter-envelope-box">
         <button id="open-letter-seal-btn" class="letter-seal-trigger" type="button">
-          <span class="wax-seal-ch">C &amp; H</span>
+          <span id="wax-seal-ch" class="wax-seal-ch">C &amp; H</span>
           <span class="seal-caption-title">Chạm vào dấu sáp để mở thư</span>
           <span class="seal-caption-sub">Niêm phong tình cảm của C &amp; H</span>
         </button>
@@ -1696,7 +1720,7 @@
   }
   setInterval(spawnFloatingSticker, 1900);
 
-  // Thổi nến + khói nến mỏng + thả bướm + pháo hoa
+  // Thổi nến + khói nến rõ nét + thả bướm + pháo hoa
   const blowBtn = document.getElementById("blow-candles-btn");
   const candles = Array.from(document.querySelectorAll(".candle"));
   const wishBanner = document.getElementById("wish-banner");
@@ -1806,16 +1830,25 @@
     });
   });
 
-  // Mở bức thư bằng dấu sáp C & H
+  // Mở bức thư bằng dấu sáp C & H kèm hiệu ứng vỡ dấu sáp
   const openLetterSealBtn = document.getElementById("open-letter-seal-btn");
+  const waxSealCh = document.getElementById("wax-seal-ch");
   const letterEnvelopeBox = document.getElementById("letter-envelope-box");
   const letterPaper = document.getElementById("letter-paper");
+  let isOpeningLetter = false;
 
   openLetterSealBtn.addEventListener("click", () => {
+    if (isOpeningLetter) return;
+    isOpeningLetter = true;
     startMusic();
-    letterEnvelopeBox.classList.add("opened");
-    openLetterSealBtn.style.display = "none";
-    letterPaper.classList.add("revealed");
+    waxSealCh.classList.add("seal-pop");
+    setTimeout(() => {
+      letterEnvelopeBox.classList.add("breaking");
+    }, 180);
+    setTimeout(() => {
+      letterEnvelopeBox.classList.add("opened");
+      letterPaper.classList.add("revealed");
+    }, 460);
   });
 
   // Món quà nhỏ cuối trang: icon nhún nhẹ + random tin nhắn thân mật mỗi lần nhấn
