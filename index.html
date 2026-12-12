@@ -572,7 +572,7 @@
     transition: opacity 0.3s ease;
   }
 
-  /* Bánh kem + 3 cây nến */
+  /* Bánh kem + 3 cây nến + khói nến mỏng */
   .cake-stage {
     display: flex;
     flex-direction: column;
@@ -684,6 +684,42 @@
   @keyframes flameFlicker {
     0% { transform: translateX(-50%) scale(0.95) rotate(-4deg); }
     100% { transform: translateX(-50%) scale(1.08) rotate(4deg); }
+  }
+
+  .smoke {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    width: 8px;
+    height: 18px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(235, 224, 230, 0.35) 55%, transparent 100%);
+    filter: blur(2.4px);
+    opacity: 0;
+    transform: translateX(-50%) translateY(0) scale(0.6);
+    pointer-events: none;
+  }
+
+  .smoke.puff {
+    animation: candleSmokeRise 1.95s ease-out forwards;
+  }
+
+  @keyframes candleSmokeRise {
+    0% {
+      opacity: 0;
+      transform: translateX(-50%) translateY(0) scale(0.55);
+    }
+    22% {
+      opacity: 0.62;
+    }
+    60% {
+      opacity: 0.36;
+      transform: translateX(calc(-50% + var(--smoke-drift, 8px))) translateY(-24px) scale(1.25);
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(calc(-50% + calc(var(--smoke-drift, 8px) * 1.6))) translateY(-46px) scale(1.85);
+    }
   }
 
   .blow-btn {
@@ -983,7 +1019,21 @@
   }
 
   .gift-icon {
+    display: inline-block;
     font-size: 2.8rem;
+    transform-origin: 50% 80%;
+  }
+
+  .gift-icon.hop-bounce {
+    animation: giftHopGentle 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes giftHopGentle {
+    0% { transform: translateY(0) rotate(0deg) scale(1); }
+    25% { transform: translateY(-7px) rotate(-7deg) scale(1.08); }
+    55% { transform: translateY(-3px) rotate(6deg) scale(1.05); }
+    80% { transform: translateY(-5px) rotate(-3deg) scale(1.02); }
+    100% { transform: translateY(0) rotate(0deg) scale(1); }
   }
 
   .gift-trigger-label {
@@ -1123,9 +1173,18 @@
         <div class="cake-wrapper" aria-label="Bánh kem sinh nhật với 3 ngọn nến">
           <div class="cake-tier tier-top">
             <div class="tier-icing"></div>
-            <div class="candle c-left"><span class="flame"></span></div>
-            <div class="candle c-center"><span class="flame"></span></div>
-            <div class="candle c-right"><span class="flame"></span></div>
+            <div class="candle c-left" style="--smoke-drift:-7px">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+            </div>
+            <div class="candle c-center" style="--smoke-drift:5px">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+            </div>
+            <div class="candle c-right" style="--smoke-drift:9px">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+            </div>
           </div>
 
           <div class="cake-tier tier-middle">
@@ -1270,7 +1329,7 @@
     <section class="scrapbook-section gift-box-area">
       <h2 class="section-heading">Món Quà Nhỏ Cuối Trang</h2>
       <button id="open-gift-btn" class="gift-trigger" type="button">
-        <span class="gift-icon">🎁</span>
+        <span id="gift-icon" class="gift-icon">🎁</span>
         <span id="gift-trigger-label" class="gift-trigger-label">Chạm để rút tin nhắn bí mật</span>
       </button>
 
@@ -1544,7 +1603,7 @@
     const btnH = btnRect.height || 44;
     const padX = 18;
     const padTop = 18;
-    const padBottom = 76; // chừa chỗ cho nút nhạc góc dưới phải
+    const padBottom = 76;
 
     const vw = window.innerWidth;
     const vh = window.innerHeight;
@@ -1637,7 +1696,7 @@
   }
   setInterval(spawnFloatingSticker, 1900);
 
-  // Thổi nến + thả bướm + pháo hoa
+  // Thổi nến + khói nến mỏng + thả bướm + pháo hoa
   const blowBtn = document.getElementById("blow-candles-btn");
   const candles = Array.from(document.querySelectorAll(".candle"));
   const wishBanner = document.getElementById("wish-banner");
@@ -1645,6 +1704,16 @@
   const canvas = document.getElementById("fireworks-canvas");
   const ctx = canvas.getContext("2d");
   let particles = [];
+
+  function triggerCandleSmoke() {
+    candles.forEach((c) => {
+      const smokeEl = c.querySelector(".smoke");
+      if (!smokeEl) return;
+      smokeEl.classList.remove("puff");
+      void smokeEl.offsetWidth;
+      smokeEl.classList.add("puff");
+    });
+  }
 
   function resizeCanvas() {
     canvas.width = window.innerWidth;
@@ -1723,6 +1792,7 @@
   blowBtn.addEventListener("click", () => {
     startMusic();
     candles.forEach((c) => c.classList.add("blown"));
+    triggerCandleSmoke();
     wishBanner.textContent = wishMessages[wishIdx % wishMessages.length];
     wishIdx++;
     launchFireworksBurst();
@@ -1748,8 +1818,9 @@
     letterPaper.classList.add("revealed");
   });
 
-  // Món quà nhỏ cuối trang: random tin nhắn thân mật mỗi lần nhấn
+  // Món quà nhỏ cuối trang: icon nhún nhẹ + random tin nhắn thân mật mỗi lần nhấn
   const openGiftBtn = document.getElementById("open-gift-btn");
+  const giftIcon = document.getElementById("gift-icon");
   const giftTriggerLabel = document.getElementById("gift-trigger-label");
   const secretGiftCard = document.getElementById("secret-gift-card");
   const giftMsgBubble = document.getElementById("gift-msg-bubble");
@@ -1768,6 +1839,13 @@
     "Hôm nay và nhiều sinh nhật sau nữa, mong mọi niềm vui dịu dàng nhất đều tìm tới Nu trước tiên 💖"
   ];
   let lastGiftIdx = -1;
+
+  function triggerGiftHop() {
+    if (!giftIcon) return;
+    giftIcon.classList.remove("hop-bounce");
+    void giftIcon.offsetWidth;
+    giftIcon.classList.add("hop-bounce");
+  }
 
   function pickRandomGiftMessage() {
     let idx = Math.floor(Math.random() * intimateGiftMessages.length);
@@ -1789,6 +1867,7 @@
 
   openGiftBtn.addEventListener("click", () => {
     startMusic();
+    triggerGiftHop();
     pickRandomGiftMessage();
   });
 })();
