@@ -960,7 +960,7 @@
     margin-top: 14px;
   }
 
-  /* ================= MÓN QUÀ NHỎ CUỐI TRANG (3 ĐOẠN TIN NHẮN) ================= */
+  /* ================= MÓN QUÀ NHỎ CUỐI TRANG (RANDOM TIN NHẮN THÂN MẬT) ================= */
   .gift-box-area {
     text-align: center;
   }
@@ -996,38 +996,38 @@
   .secret-gift-card {
     display: none;
     margin-top: 20px;
-    text-align: left;
+    text-align: center;
   }
 
   .secret-gift-card.open {
-    display: grid;
-    gap: 12px;
+    display: block;
     animation: fadeInSoft 0.45s ease;
   }
 
   .gift-msg-bubble {
-    padding: 16px 18px;
-    border-radius: 18px;
+    padding: 20px 20px;
+    border-radius: 20px;
     background: linear-gradient(135deg, #fff6f9 0%, #fffaf0 100%);
-    border: 1.5px solid rgba(214, 40, 99, 0.22);
-    box-shadow: 0 6px 16px rgba(214, 40, 99, 0.08);
+    border: 1.5px solid rgba(214, 40, 99, 0.24);
+    box-shadow: 0 8px 20px rgba(214, 40, 99, 0.1);
+    transition: opacity 0.2s ease, transform 0.2s ease;
   }
 
   .gift-msg-tag {
     display: inline-block;
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     font-weight: 700;
     color: var(--rose-deep);
     background: #ffe3ec;
-    padding: 2px 9px;
+    padding: 3px 11px;
     border-radius: 999px;
-    margin-bottom: 6px;
+    margin-bottom: 10px;
   }
 
   .gift-msg-bubble p {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.22rem;
-    line-height: 1.62;
+    font-size: 1.28rem;
+    line-height: 1.65;
     color: var(--ink);
   }
 </style>
@@ -1267,28 +1267,18 @@
       </div>
     </section>
 
-    <!-- Món quà nhỏ cuối trang (3 đoạn tin nhắn) -->
+    <!-- Món quà nhỏ cuối trang (Random 9 tin nhắn thân mật) -->
     <section class="scrapbook-section gift-box-area">
       <h2 class="section-heading">Món Quà Nhỏ Cuối Trang</h2>
       <button id="open-gift-btn" class="gift-trigger" type="button">
         <span class="gift-icon">🎁</span>
-        <span class="gift-trigger-label">Chạm để mở 3 tin nhắn bí mật</span>
+        <span id="gift-trigger-label" class="gift-trigger-label">Chạm để rút tin nhắn bí mật</span>
       </button>
 
       <div id="secret-gift-card" class="secret-gift-card">
-        <div class="gift-msg-bubble">
-          <span class="gift-msg-tag">TIN NHẮN 01</span>
-          <p>Gửi đến em 999 cái ôm thật ấm để bù cho những ngày mình chưa thể chạm tay vào nhau nhé cô gái nhỏ của anh 🤗💕</p>
-        </div>
-
-        <div class="gift-msg-bubble">
-          <span class="gift-msg-tag">TIN NHẮN 02</span>
-          <p>Chúc Nu tuổi 21 thật nhiều sức khỏe, bình an, học TOEIC mượt mà và mọi dự định đều nở hoa rực rỡ ✨</p>
-        </div>
-
-        <div class="gift-msg-bubble">
-          <span class="gift-msg-tag">TIN NHẮN 03</span>
-          <p>Hẹn Tết Ta này ở Nha Trang rồi cùng nhau lên Đà Lạt viết tiếp thật nhiều kỷ niệm đáng nhớ nha em bé ♥</p>
+        <div id="gift-msg-bubble" class="gift-msg-bubble">
+          <span id="gift-msg-tag" class="gift-msg-tag">LỜI NHẮN BÍ MẬT</span>
+          <p id="gift-msg-text"></p>
         </div>
       </div>
     </section>
@@ -1678,14 +1668,48 @@
     letterPaper.classList.add("revealed");
   });
 
-  // Mở 3 tin nhắn quà cuối trang
+  // Món quà nhỏ cuối trang: random 9 tin nhắn thân mật mỗi lần nhấn
   const openGiftBtn = document.getElementById("open-gift-btn");
+  const giftTriggerLabel = document.getElementById("gift-trigger-label");
   const secretGiftCard = document.getElementById("secret-gift-card");
+  const giftMsgBubble = document.getElementById("gift-msg-bubble");
+  const giftMsgTag = document.getElementById("gift-msg-tag");
+  const giftMsgText = document.getElementById("gift-msg-text");
+
+  const intimateGiftMessages = [
+    "Gửi đến em 999 cái ôm thật ấm để bù cho những ngày mình chưa thể chạm tay vào nhau nhé cô gái nhỏ của anh 🤗💕",
+    "Sinh nhật tuổi 21 rồi đó, hôm nay em bé của anh được quyền nũng nịu và hạnh phúc gấp đôi nha ♥",
+    "Dù đang cách nhau một khoảng cách địa lý, chỉ cần nhắn tin với em là thấy gần nhau thêm một chút rồi ✨",
+    "Cố gắng học TOEIC từng chút một nha em, mệt quá thì nghỉ ngơi rồi kể anh nghe, không có gì phải áp lực một mình cả.",
+    "Năm sau tốt nghiệp và đi làm thêm vững vàng nữa, anh luôn tin cô gái của anh sẽ làm được thật tốt 🌸",
+    "Đếm ngược tới Tết Ta ra Nha Trang gặp anh, rồi hai đứa cùng lên Đà Lạt ăn ngon và chụp thật nhiều ảnh đẹp nhé.",
+    "Cảm ơn em vì đã dịu dàng xuất hiện, làm những ngày bình thường của anh trở nên đáng mong chờ hơn nhiều.",
+    "Chúc em bé tuổi 21 ngủ ngon, ăn ngon, luôn cười thật tươi và đừng bao giờ quên rằng luôn có anh thương em.",
+    "Hôm nay và nhiều sinh nhật sau nữa, mong mọi niềm vui dịu dàng nhất đều tìm tới Nu trước tiên 💖"
+  ];
+  let lastGiftIdx = -1;
+
+  function pickRandomGiftMessage() {
+    let idx = Math.floor(Math.random() * intimateGiftMessages.length);
+    if (intimateGiftMessages.length > 1 && idx === lastGiftIdx) {
+      idx = (idx + 1) % intimateGiftMessages.length;
+    }
+    lastGiftIdx = idx;
+
+    secretGiftCard.classList.add("open");
+    giftTriggerLabel.textContent = "Chạm để rút tin nhắn khác";
+    giftMsgBubble.style.opacity = "0";
+    setTimeout(() => {
+      giftMsgTag.textContent = `TIN NHẮN BÍ MẬT #0${idx + 1}`;
+      giftMsgText.textContent = intimateGiftMessages[idx];
+      giftMsgBubble.style.opacity = "1";
+    }, 120);
+    launchFireworksBurst();
+  }
 
   openGiftBtn.addEventListener("click", () => {
     startMusic();
-    secretGiftCard.classList.toggle("open");
-    launchFireworksBurst();
+    pickRandomGiftMessage();
   });
 })();
 </script>
