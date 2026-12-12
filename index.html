@@ -43,7 +43,7 @@
       position: relative;
     }
 
-    /* --- LỚP TRANG TRÍ NỀN VINTAGE DỊU DÀNG --- */
+    /* --- LỚP TRANG TRÍ NỀN & STICKER TRÔI LƠ LỬNG --- */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -75,34 +75,27 @@
       right: -70px;
     }
 
-    .floating-motif {
+    .floating-sticker {
       position: absolute;
-      bottom: -40px;
-      font-size: 18px;
-      color: var(--pink-vintage);
-      opacity: 0;
-      animation: floatUpSoft linear infinite;
+      pointer-events: none;
       user-select: none;
+      opacity: 0.28;
+      filter: drop-shadow(0 6px 12px rgba(168, 72, 91, 0.14));
+      animation: stickerDrift ease-in-out infinite;
     }
 
-    @keyframes floatUpSoft {
-      0% {
-        transform: translateY(0) translateX(0) rotate(0deg);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.34;
+    img.floating-sticker {
+      width: 44px;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    @keyframes stickerDrift {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(-4deg);
       }
       50% {
-        transform: translateY(-50vh) translateX(12px) rotate(8deg);
-        opacity: 0.28;
-      }
-      85% {
-        opacity: 0.22;
-      }
-      100% {
-        transform: translateY(-108vh) translateX(-10px) rotate(-6deg);
-        opacity: 0;
+        transform: translate3d(10px, -18px, 0) rotate(6deg);
       }
     }
 
@@ -713,16 +706,17 @@
 </head>
 <body>
 
-  <!-- LỚP NỀN VINTAGE HỒNG DỊU DÀNG -->
+  <!-- LỚP NỀN VINTAGE HỒNG & STICKER TRÔI LƠ LỬNG -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
-    <span class="floating-motif" style="left: 8%; animation-duration: 15s; animation-delay: 0s;">🎀</span>
-    <span class="floating-motif" style="left: 22%; animation-duration: 18s; animation-delay: 3s; font-size: 15px;">♡</span>
-    <span class="floating-motif" style="left: 38%; animation-duration: 16s; animation-delay: 6s;">🌸</span>
-    <span class="floating-motif" style="left: 56%; animation-duration: 19s; animation-delay: 2s; font-size: 15px;">✨</span>
-    <span class="floating-motif" style="left: 72%; animation-duration: 17s; animation-delay: 5s;">🎀</span>
-    <span class="floating-motif" style="left: 88%; animation-duration: 20s; animation-delay: 8s; font-size: 15px;">♡</span>
+    <span class="floating-sticker" style="top: 10%; left: 6%; font-size: 26px; opacity: 0.32; animation-duration: 7s; animation-delay: 0s;">🧸</span>
+    <span class="floating-sticker" style="top: 20%; right: 7%; font-size: 22px; opacity: 0.24; animation-duration: 8.5s; animation-delay: 1.5s;">🍓</span>
+    <span class="floating-sticker" style="top: 38%; left: 4%; font-size: 24px; opacity: 0.26; animation-duration: 9s; animation-delay: 2.5s;">💌</span>
+    <span class="floating-sticker" style="top: 54%; right: 6%; font-size: 28px; opacity: 0.3; animation-duration: 7.8s; animation-delay: 1s;">🌷</span>
+    <span class="floating-sticker" style="top: 72%; left: 8%; font-size: 24px; opacity: 0.25; animation-duration: 9.5s; animation-delay: 2s;">🎀</span>
+    <span class="floating-sticker" style="top: 84%; right: 10%; font-size: 20px; opacity: 0.22; animation-duration: 10s; animation-delay: 3s;">🌸</span>
+    <span class="floating-sticker" style="top: 62%; left: 14%; font-size: 18px; opacity: 0.22; animation-duration: 8s; animation-delay: 0.8s;">✨</span>
   </div>
 
   <!-- MÀN HÌNH KHÓA -->
@@ -1111,10 +1105,6 @@
         fireConfetti();
         stageIndex++;
       }, 750);
-    }
-  </script>
-</body>
-</html>
     }
   </script>
 </body>
