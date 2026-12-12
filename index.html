@@ -433,7 +433,6 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
   }
 
   .love-question {
@@ -498,7 +497,7 @@
     font-size: 0.95rem;
     cursor: pointer;
     transition: left 0.2s ease, top 0.2s ease, transform 0.15s ease;
-    z-index: 20;
+    z-index: 35;
   }
 
   .love-sweet-msg {
@@ -1267,7 +1266,7 @@
       </div>
     </section>
 
-    <!-- Món quà nhỏ cuối trang (Random 9 tin nhắn thân mật) -->
+    <!-- Món quà nhỏ cuối trang (Random tin nhắn thân mật) -->
     <section class="scrapbook-section gift-box-area">
       <h2 class="section-heading">Món Quà Nhỏ Cuối Trang</h2>
       <button id="open-gift-btn" class="gift-trigger" type="button">
@@ -1289,6 +1288,7 @@
   const CORRECT_PIN = "1312";
   let enteredPin = "";
   let isUnlocking = false;
+  let userMutedMusic = false;
 
   const lockScreen = document.getElementById("lock-screen");
   const loveGate = document.getElementById("love-gate");
@@ -1320,19 +1320,24 @@
     musicLabel.textContent = labelOverride || (playing ? "Đang phát nhạc" : "Mở nhạc");
   }
 
-  function startMusic() {
+  function startMusic(force = false) {
     if (!bgMusic) return;
+    if (userMutedMusic && !force) return;
     bgMusic.volume = 0.75;
     const playPromise = bgMusic.play();
     if (playPromise && typeof playPromise.then === "function") {
       playPromise
-        .then(() => syncMusicUI(true, "Đang phát nhạc"))
+        .then(() => {
+          userMutedMusic = false;
+          syncMusicUI(true, "Đang phát nhạc");
+        })
         .catch(() => syncMusicUI(false, "Bấm để mở nhạc"));
     }
   }
 
   function stopMusic() {
     if (!bgMusic) return;
+    userMutedMusic = true;
     bgMusic.pause();
     syncMusicUI(false, "Mở nhạc");
   }
@@ -1350,8 +1355,66 @@
   musicBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     if (isMusicPlaying) stopMusic();
-    else startMusic();
+    else startMusic(true);
   });
+
+  // Âm thanh phím bấm nhẹ nhàng ở màn khóa (Web Audio API)
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let keyAudioCtx = null;
+
+  function getKeyAudioContext() {
+    if (!AudioCtx) return null;
+    if (!keyAudioCtx) {
+      keyAudioCtx = new AudioCtx();
+    }
+    if (keyAudioCtx.state === "suspended") {
+      keyAudioCtx.resume().catch(() => {});
+    }
+    return keyAudioCtx;
+  }
+
+  function playSoftTone(freq, duration = 0.08, gainPeak = 0.045, type = "sine", delay = 0) {
+    if (userMutedMusic) return;
+    const ctxAudio = getKeyAudioContext();
+    if (!ctxAudio) return;
+
+    const now = ctxAudio.currentTime + delay;
+    const osc = ctxAudio.createOscillator();
+    const gain = ctxAudio.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(gainPeak, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(ctxAudio.destination);
+
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function playKeySound(kind, digit) {
+    if (userMutedMusic) return;
+    const digitNotes = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5, 1174.66, 493.88];
+    if (kind === "digit") {
+      const n = Number(digit);
+      const freq = digitNotes[Number.isFinite(n) ? n % digitNotes.length : 0];
+      playSoftTone(freq, 0.09, 0.045, "sine", 0);
+    } else if (kind === "erase") {
+      playSoftTone(340, 0.075, 0.035, "triangle", 0);
+    } else if (kind === "error") {
+      playSoftTone(260, 0.11, 0.04, "triangle", 0);
+      playSoftTone(220, 0.13, 0.038, "triangle", 0.09);
+    } else if (kind === "success") {
+      playSoftTone(523.25, 0.14, 0.05, "sine", 0);
+      playSoftTone(659.25, 0.14, 0.05, "sine", 0.08);
+      playSoftTone(783.99, 0.18, 0.055, "sine", 0.16);
+      playSoftTone(1046.5, 0.28, 0.05, "sine", 0.24);
+    }
+  }
 
   function renderPinSlots() {
     pinSlots.forEach((slot, idx) => {
@@ -1367,6 +1430,7 @@
 
   function triggerCinematicSuccess() {
     isUnlocking = true;
+    playKeySound("success");
     keypad.classList.add("cinematic-success");
     pinSlots.forEach((s) => s.classList.add("confirmed"));
     lockStatus.className = "lock-status success";
@@ -1384,6 +1448,7 @@
 
   function handleDigit(digit) {
     if (isUnlocking || enteredPin.length >= 4) return;
+    playKeySound("digit", digit);
     startMusic();
     enteredPin += String(digit);
     lockStatus.className = "lock-status";
@@ -1394,6 +1459,7 @@
       if (enteredPin === CORRECT_PIN) {
         triggerCinematicSuccess();
       } else {
+        playKeySound("error");
         lockStatus.className = "lock-status error";
         lockStatus.textContent = wrongJokes[wrongIndex % wrongJokes.length];
         wrongIndex++;
@@ -1407,6 +1473,7 @@
 
   function clearPin() {
     if (isUnlocking) return;
+    playKeySound("erase");
     enteredPin = "";
     lockStatus.className = "lock-status";
     lockStatus.textContent = "Đã xóa, nhập lại nhé em bé";
@@ -1415,6 +1482,7 @@
 
   function backspacePin() {
     if (isUnlocking || !enteredPin.length) return;
+    playKeySound("erase");
     enteredPin = enteredPin.slice(0, -1);
     renderPinSlots();
   }
@@ -1436,8 +1504,7 @@
     }
   });
 
-  // Mini-game nút "Không" chạy trốn + đổi câu trêu luân phiên
-  const loveCard = document.getElementById("love-card");
+  // Mini-game nút "Không" chạy khắp màn hình + đổi câu trêu luân phiên
   const btnYes = document.getElementById("btn-yes");
   const btnNo = document.getElementById("btn-no");
   const loveNoTease = document.getElementById("love-no-tease");
@@ -1472,15 +1539,25 @@
 
   function dodgeNoButton() {
     rotateNoTease();
-    const cardRect = loveCard.getBoundingClientRect();
     const btnRect = btnNo.getBoundingClientRect();
-    const pad = 16;
-    const maxX = Math.max(pad, cardRect.width - btnRect.width - pad);
-    const maxY = Math.max(pad, cardRect.height - btnRect.height - pad);
-    const nextX = pad + Math.random() * (maxX - pad);
-    const nextY = pad + Math.random() * (maxY - pad);
+    const btnW = btnRect.width || 88;
+    const btnH = btnRect.height || 44;
+    const padX = 18;
+    const padTop = 18;
+    const padBottom = 76; // chừa chỗ cho nút nhạc góc dưới phải
 
-    btnNo.style.position = "absolute";
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const maxX = Math.max(padX, vw - btnW - padX);
+    const maxY = Math.max(padTop, vh - btnH - padBottom);
+
+    const nextX = padX + Math.random() * Math.max(0, maxX - padX);
+    const nextY = padTop + Math.random() * Math.max(0, maxY - padTop);
+
+    if (btnNo.parentElement !== document.body) {
+      document.body.appendChild(btnNo);
+    }
+    btnNo.style.position = "fixed";
     btnNo.style.left = `${nextX}px`;
     btnNo.style.top = `${nextY}px`;
   }
@@ -1496,6 +1573,9 @@
   });
 
   btnYes.addEventListener("click", () => {
+    if (btnNo && btnNo.parentElement) {
+      btnNo.remove();
+    }
     startMusic();
     lovePromptGroup.style.display = "none";
     loveSweetMsg.classList.add("show");
@@ -1668,7 +1748,7 @@
     letterPaper.classList.add("revealed");
   });
 
-  // Món quà nhỏ cuối trang: random 9 tin nhắn thân mật mỗi lần nhấn
+  // Món quà nhỏ cuối trang: random tin nhắn thân mật mỗi lần nhấn
   const openGiftBtn = document.getElementById("open-gift-btn");
   const giftTriggerLabel = document.getElementById("gift-trigger-label");
   const secretGiftCard = document.getElementById("secret-gift-card");
